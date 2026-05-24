@@ -1,0 +1,2608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReadWise AI — Intelligent Reading Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   READWISE AI — ULTRA PREMIUM CSS SYSTEM v2.0
+   ============================================================ */
+
+:root {
+  --purple-core: #7c3aed;
+  --purple-light: #a855f7;
+  --purple-glow: #c084fc;
+  --teal-core: #0d9488;
+  --teal-light: #2dd4bf;
+  --teal-glow: #5eead4;
+  --gold-core: #d97706;
+  --gold-light: #f59e0b;
+  --gold-glow: #fbbf24;
+  --bg-void: #050508;
+  --bg-deep: #080b12;
+  --bg-surface: #0d1117;
+  --bg-raised: #131820;
+  --bg-float: #1a2130;
+  --glass-white: rgba(255,255,255,0.04);
+  --glass-white-2: rgba(255,255,255,0.07);
+  --glass-white-3: rgba(255,255,255,0.11);
+  --border-subtle: rgba(255,255,255,0.06);
+  --border-mid: rgba(255,255,255,0.10);
+  --border-strong: rgba(255,255,255,0.16);
+  --text-primary: #f0f4ff;
+  --text-secondary: #8b9ab8;
+  --text-muted: #4a5568;
+  --grad-purple: linear-gradient(135deg, #7c3aed, #a855f7);
+  --grad-teal: linear-gradient(135deg, #0d9488, #2dd4bf);
+  --grad-gold: linear-gradient(135deg, #d97706, #fbbf24);
+  --grad-cosmic: linear-gradient(135deg, #7c3aed 0%, #0d9488 50%, #d97706 100%);
+  --grad-aurora: linear-gradient(135deg, #4f46e5 0%, #7c3aed 25%, #0d9488 75%, #059669 100%);
+  --shadow-purple: 0 0 40px rgba(124,58,237,0.3);
+  --shadow-teal: 0 0 40px rgba(13,148,136,0.3);
+  --shadow-gold: 0 0 40px rgba(217,119,6,0.3);
+  --shadow-float: 0 24px 64px rgba(0,0,0,0.7), 0 4px 16px rgba(0,0,0,0.5);
+  --blur-glass: blur(20px) saturate(1.8);
+  --blur-heavy: blur(40px);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --sidebar-w: 240px;
+  --navbar-h: 64px;
+  --player-h: 90px;
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  --bounce: all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  --reader-font: 17px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--purple-core), var(--teal-core)); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--purple-light); }
+
+/* ========== ANIMATED BACKGROUND ========== */
+.bg-canvas { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.bg-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15; animation: orbFloat 20s ease-in-out infinite; }
+.bg-orb-1 { width: 600px; height: 600px; background: var(--purple-core); top: -200px; left: -100px; animation-duration: 18s; }
+.bg-orb-2 { width: 500px; height: 500px; background: var(--teal-core); bottom: 100px; right: -150px; animation-duration: 22s; animation-delay: -7s; }
+.bg-orb-3 { width: 400px; height: 400px; background: var(--gold-core); top: 40%; left: 40%; animation-duration: 25s; animation-delay: -12s; opacity: 0.08; }
+.bg-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.bg-noise { position: absolute; inset: 0; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@keyframes orbFloat { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(60px,-80px) scale(1.1); } 66% { transform: translate(-40px,60px) scale(0.9); } }
+
+/* ========== NAVBAR ========== */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--navbar-h);
+  background: rgba(5,5,8,0.85);
+  backdrop-filter: var(--blur-glass); -webkit-backdrop-filter: var(--blur-glass);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; z-index: 100;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; background: var(--grad-cosmic); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.nav-logo-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--grad-cosmic); display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: var(--shadow-purple); flex-shrink: 0; }
+.nav-search { flex: 1; max-width: 360px; margin: 0 32px; position: relative; }
+.nav-search input { width: 100%; padding: 9px 16px 9px 40px; background: var(--glass-white-2); border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); color: var(--text-primary); font-family: 'DM Sans', sans-serif; font-size: 13px; outline: none; transition: var(--transition); backdrop-filter: blur(10px); }
+.nav-search input::placeholder { color: var(--text-muted); }
+.nav-search input:focus { border-color: var(--purple-core); box-shadow: 0 0 0 3px rgba(124,58,237,0.15); }
+.nav-search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; }
+.search-results-dropdown { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: var(--bg-raised); border: 1px solid var(--border-mid); border-radius: var(--radius-lg); overflow: hidden; z-index: 200; display: none; backdrop-filter: var(--blur-glass); box-shadow: var(--shadow-float); max-height: 320px; overflow-y: auto; }
+.search-results-dropdown.show { display: block; }
+.search-result-item { display: flex; align-items: center; gap: 12px; padding: 10px 16px; cursor: pointer; transition: var(--transition); }
+.search-result-item:hover { background: var(--glass-white-2); }
+.search-result-cover { width: 32px; height: 44px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.search-result-info { flex: 1; min-width: 0; }
+.search-result-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search-result-author { font-size: 11px; color: var(--text-secondary); }
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.nav-btn { padding: 8px 18px; border-radius: var(--radius-pill); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; border: none; transition: var(--transition); }
+.nav-btn-ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle); }
+.nav-btn-ghost:hover { background: var(--glass-white-2); color: var(--text-primary); border-color: var(--border-mid); }
+.nav-btn-primary { background: var(--grad-purple); color: white; box-shadow: var(--shadow-purple); }
+.nav-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 50px rgba(124,58,237,0.5); }
+.nav-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--grad-cosmic); border: 2px solid var(--border-mid); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; cursor: pointer; transition: var(--transition); }
+.nav-avatar:hover { box-shadow: var(--shadow-purple); transform: scale(1.05); }
+.mobile-menu-btn { display: none; background: none; border: none; color: var(--text-primary); font-size: 20px; cursor: pointer; }
+@media(max-width:900px) { .mobile-menu-btn { display: flex; } }
+
+/* ========== LAYOUT ========== */
+.app-layout { display: flex; padding-top: var(--navbar-h); padding-bottom: var(--player-h); min-height: 100vh; position: relative; z-index: 1; }
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+  position: fixed; top: var(--navbar-h); left: 0; bottom: var(--player-h);
+  width: var(--sidebar-w);
+  background: rgba(5,5,8,0.75); backdrop-filter: var(--blur-glass); -webkit-backdrop-filter: var(--blur-glass);
+  border-right: 1px solid var(--border-subtle);
+  overflow-y: auto; padding: 20px 12px;
+  display: flex; flex-direction: column; gap: 4px; z-index: 50;
+}
+.sidebar-section { margin-bottom: 8px; }
+.sidebar-label { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); padding: 4px 12px 8px; }
+.sidebar-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500; color: var(--text-secondary); cursor: pointer; transition: var(--transition); border: 1px solid transparent; position: relative; }
+.sidebar-item:hover { background: var(--glass-white-2); color: var(--text-primary); border-color: var(--border-subtle); }
+.sidebar-item.active { background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(13,148,136,0.15)); color: var(--text-primary); border-color: rgba(124,58,237,0.25); }
+.sidebar-item.active::before { content: ''; position: absolute; left: 0; top: 20%; bottom: 20%; width: 2px; border-radius: 2px; background: var(--grad-purple); }
+.sidebar-item.active .sidebar-icon { filter: drop-shadow(0 0 6px var(--purple-glow)); }
+.sidebar-icon { font-size: 15px; width: 20px; text-align: center; }
+.sidebar-badge { margin-left: auto; padding: 2px 7px; border-radius: var(--radius-pill); font-size: 10px; font-weight: 700; font-family: 'JetBrains Mono', monospace; background: rgba(124,58,237,0.2); color: var(--purple-glow); }
+
+/* ========== MAIN ========== */
+.main { margin-left: var(--sidebar-w); flex: 1; padding: 28px 32px; overflow-y: auto; min-height: calc(100vh - var(--navbar-h) - var(--player-h)); }
+
+/* ========== SECTIONS ========== */
+.content-section { display: none; animation: sectionFadeIn 0.35s ease; }
+.content-section.active-section { display: block; }
+@keyframes sectionFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========== SECTION HEADERS ========== */
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.section-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; }
+.section-sub { color: var(--text-secondary); font-size: 13px; margin-top: 2px; }
+.view-all { font-size: 12px; color: var(--purple-light); cursor: pointer; font-weight: 500; letter-spacing: 0.05em; transition: var(--transition); }
+.view-all:hover { color: var(--purple-glow); text-decoration: underline; }
+
+/* ========== HERO ========== */
+.hero-banner { border-radius: var(--radius-xl); background: linear-gradient(135deg, rgba(124,58,237,0.2) 0%, rgba(13,148,136,0.2) 50%, rgba(217,119,6,0.15) 100%); border: 1px solid var(--border-mid); padding: 36px 40px; display: flex; align-items: center; gap: 40px; position: relative; overflow: hidden; backdrop-filter: blur(20px); margin-bottom: 36px; }
+.hero-banner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(124,58,237,0.1), transparent 60%); }
+.hero-book-cover { width: 100px; height: 140px; border-radius: 10px; flex-shrink: 0; background: var(--grad-cosmic); box-shadow: 0 20px 60px rgba(124,58,237,0.5), 0 0 0 1px rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 36px; transform: perspective(300px) rotateY(-10deg); transition: var(--transition); }
+.hero-banner:hover .hero-book-cover { transform: perspective(300px) rotateY(-5deg) translateY(-4px); }
+.hero-content { flex: 1; z-index: 1; }
+.hero-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--radius-pill); background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); font-size: 11px; font-weight: 600; color: var(--gold-glow); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+.hero-title { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+.hero-author { color: var(--text-secondary); font-size: 14px; margin-bottom: 16px; }
+.hero-progress { margin-bottom: 16px; }
+.progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.progress-bar { height: 5px; background: var(--glass-white-3); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 99px; background: var(--grad-cosmic); box-shadow: 0 0 10px rgba(124,58,237,0.5); transition: width 0.8s ease; }
+.hero-actions { display: flex; align-items: center; gap: 12px; }
+.hero-stats { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; z-index: 1; }
+.hero-stat { text-align: right; }
+.hero-stat-num { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; background: var(--grad-cosmic); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-stat-label { font-size: 11px; color: var(--text-muted); }
+
+/* ========== BUTTONS ========== */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: var(--radius-pill); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: var(--transition); text-decoration: none; }
+.btn-primary { background: var(--grad-purple); color: white; box-shadow: var(--shadow-purple); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(124,58,237,0.6); }
+.btn-secondary { background: var(--glass-white-3); color: var(--text-primary); border: 1px solid var(--border-mid); backdrop-filter: blur(10px); }
+.btn-secondary:hover { background: var(--glass-white-2); border-color: var(--purple-core); }
+.btn-teal { background: var(--grad-teal); color: white; box-shadow: var(--shadow-teal); }
+.btn-teal:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(13,148,136,0.6); }
+
+/* ========== STATS ROW ========== */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
+.stat-card { background: var(--glass-white); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px; position: relative; overflow: hidden; backdrop-filter: blur(20px); transition: var(--transition); }
+.stat-card:hover { transform: translateY(-3px); border-color: var(--border-mid); box-shadow: var(--shadow-float); }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--grad); }
+.stat-card:nth-child(1) { --grad: var(--grad-purple); }
+.stat-card:nth-child(2) { --grad: var(--grad-teal); }
+.stat-card:nth-child(3) { --grad: var(--grad-gold); }
+.stat-card:nth-child(4) { --grad: var(--grad-cosmic); }
+.stat-icon { font-size: 22px; margin-bottom: 12px; }
+.stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; transition: var(--transition); }
+.stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.stat-trend { font-size: 11px; margin-top: 6px; color: var(--teal-light); }
+
+/* ========== STREAK ========== */
+.streak-row { display: flex; gap: 6px; margin-bottom: 36px; overflow-x: auto; padding: 4px 0; }
+.streak-day { flex-shrink: 0; width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; font-family: 'JetBrains Mono', monospace; border: 1px solid var(--border-subtle); transition: var(--transition); }
+.streak-day.done { background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(13,148,136,0.3)); border-color: var(--purple-core); color: var(--purple-glow); }
+.streak-day.today { background: var(--grad-cosmic); color: white; box-shadow: 0 0 20px rgba(124,58,237,0.4); }
+.streak-day:not(.done):not(.today) { color: var(--text-muted); opacity: 0.5; }
+
+/* ========== CONTINUE ROW ========== */
+.continue-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 40px; }
+.continue-card { background: var(--glass-white); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 16px; display: flex; gap: 14px; align-items: center; cursor: pointer; transition: var(--transition); backdrop-filter: blur(10px); position: relative; overflow: hidden; }
+.continue-card:hover { transform: translateY(-2px); border-color: var(--border-mid); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.continue-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(124,58,237,0.05), transparent); pointer-events: none; }
+.continue-cover { width: 56px; height: 80px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+.continue-info { flex: 1; min-width: 0; }
+.continue-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.continue-author { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
+.continue-time { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+.continue-play { width: 36px; height: 36px; border-radius: 50%; background: var(--grad-purple); border: none; display: flex; align-items: center; justify-content: center; color: white; font-size: 13px; cursor: pointer; flex-shrink: 0; transition: var(--bounce); box-shadow: var(--shadow-purple); }
+.continue-play:hover { transform: scale(1.15); box-shadow: 0 0 30px rgba(124,58,237,0.6); }
+
+/* ========== BOOK GRID ========== */
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; margin-bottom: 40px; }
+.book-card { border-radius: var(--radius-lg); overflow: hidden; background: var(--glass-white); border: 1px solid var(--border-subtle); cursor: pointer; transition: var(--transition); position: relative; backdrop-filter: blur(10px); }
+.book-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: var(--shadow-float), 0 0 30px rgba(124,58,237,0.2); border-color: var(--border-mid); }
+.book-card:hover .book-overlay { opacity: 1; }
+.book-card:hover .book-cover { transform: scale(1.05); }
+.book-cover-wrap { position: relative; aspect-ratio: 2/3; overflow: hidden; }
+.book-cover { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 42px; transition: transform 0.5s ease; }
+.book-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(124,58,237,0.7), rgba(13,148,136,0.7)); display: flex; align-items: center; justify-content: center; opacity: 0; transition: var(--transition); }
+.play-btn-overlay { width: 48px; height: 48px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--purple-core); box-shadow: 0 8px 32px rgba(0,0,0,0.3); transition: var(--bounce); }
+.book-card:hover .play-btn-overlay { transform: scale(1.1); }
+.book-info { padding: 12px; }
+.book-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 4px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.book-author { font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }
+.book-duration { font-size: 11px; color: var(--teal-light); font-family: 'JetBrains Mono', monospace; margin-bottom: 6px; }
+.book-rating { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--gold-glow); margin-bottom: 8px; }
+.book-progress-mini { height: 3px; background: var(--glass-white-3); border-radius: 99px; overflow: hidden; }
+.book-progress-fill { height: 100%; border-radius: 99px; background: var(--grad-purple); }
+.book-tag { position: absolute; top: 8px; right: 8px; padding: 3px 8px; border-radius: var(--radius-pill); font-size: 9px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.book-tag-new { background: rgba(124,58,237,0.9); color: white; }
+.book-tag-trending { background: rgba(217,119,6,0.9); color: white; }
+
+/* Book gradient covers */
+.gc-1 { background: linear-gradient(135deg, #4f46e5, #7c3aed, #c026d3); }
+.gc-2 { background: linear-gradient(135deg, #0d9488, #0891b2, #2563eb); }
+.gc-3 { background: linear-gradient(135deg, #d97706, #dc2626, #9333ea); }
+.gc-4 { background: linear-gradient(135deg, #065f46, #0d9488, #0891b2); }
+.gc-5 { background: linear-gradient(135deg, #be123c, #dc2626, #ea580c); }
+.gc-6 { background: linear-gradient(135deg, #1e1b4b, #4f46e5, #7c3aed); }
+.gc-7 { background: linear-gradient(135deg, #134e4a, #0d9488, #10b981); }
+.gc-8 { background: linear-gradient(135deg, #78350f, #d97706, #fbbf24); }
+
+/* ========== GENRE PILLS ========== */
+.genre-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.genre-pill { padding: 6px 16px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 500; cursor: pointer; background: var(--glass-white-2); border: 1px solid var(--border-subtle); color: var(--text-secondary); transition: var(--transition); }
+.genre-pill:hover, .genre-pill.active { background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(13,148,136,0.15)); color: var(--text-primary); border-color: var(--purple-core); }
+
+/* ========== UPLOAD ZONE ========== */
+.upload-zone { border: 2px dashed rgba(124,58,237,0.4); border-radius: var(--radius-xl); padding: 48px; text-align: center; transition: var(--transition); cursor: pointer; position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(124,58,237,0.05), rgba(13,148,136,0.05)); margin-bottom: 40px; }
+.upload-zone.drag-over { border-color: var(--purple-core); background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(13,148,136,0.1)); box-shadow: 0 0 60px rgba(124,58,237,0.2); }
+.upload-icon { font-size: 52px; margin-bottom: 16px; animation: uploadFloat 3s ease-in-out infinite; display: block; }
+.upload-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.upload-sub { color: var(--text-secondary); font-size: 14px; margin-bottom: 24px; }
+.upload-formats { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.format-badge { padding: 5px 14px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 600; font-family: 'JetBrains Mono', monospace; border: 1px solid; }
+.fmt-pdf { background: rgba(220,38,38,0.1); border-color: rgba(220,38,38,0.3); color: #f87171; }
+.fmt-epub { background: rgba(124,58,237,0.1); border-color: rgba(124,58,237,0.3); color: var(--purple-glow); }
+.fmt-txt { background: rgba(13,148,136,0.1); border-color: rgba(13,148,136,0.3); color: var(--teal-light); }
+.fmt-mp3 { background: rgba(217,119,6,0.1); border-color: rgba(217,119,6,0.3); color: var(--gold-glow); }
+@keyframes uploadFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.upload-progress-wrap { display: none; margin-top: 20px; }
+.upload-progress-wrap.show { display: block; }
+.upload-progress-bar { height: 6px; background: var(--glass-white-3); border-radius: 99px; overflow: hidden; }
+.upload-progress-fill { height: 100%; width: 0%; border-radius: 99px; background: var(--grad-cosmic); transition: width 0.3s ease; box-shadow: 0 0 10px rgba(124,58,237,0.5); }
+.upload-status { font-size: 13px; color: var(--teal-light); margin-top: 8px; text-align: center; }
+
+/* ========== VOICE SELECTOR ========== */
+.voice-selector { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0; margin-bottom: 36px; }
+.voice-card { flex-shrink: 0; padding: 12px 16px; border-radius: var(--radius-lg); background: var(--glass-white); border: 1px solid var(--border-subtle); cursor: pointer; transition: var(--transition); text-align: center; min-width: 100px; }
+.voice-card:hover, .voice-card.active { background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(13,148,136,0.15)); border-color: var(--purple-core); }
+.voice-avatar { font-size: 24px; margin-bottom: 6px; }
+.voice-name { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; margin-bottom: 2px; }
+.voice-lang { font-size: 10px; color: var(--text-muted); }
+
+/* ========== AI PANEL ========== */
+.ai-panel {
+  position: fixed; top: var(--navbar-h); right: 0; bottom: var(--player-h);
+  width: 340px; background: rgba(5,5,8,0.92);
+  backdrop-filter: var(--blur-glass); -webkit-backdrop-filter: var(--blur-glass);
+  border-left: 1px solid var(--border-subtle);
+  display: flex; flex-direction: column; z-index: 50;
+  transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.ai-panel.open { transform: translateX(0); }
+.ai-panel-header { padding: 16px 20px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 10px; }
+.ai-avatar { width: 36px; height: 36px; border-radius: 10px; background: var(--grad-cosmic); display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: var(--shadow-purple); animation: aiPulse 2s ease-in-out infinite; flex-shrink: 0; }
+@keyframes aiPulse { 0%,100% { box-shadow: 0 0 20px rgba(124,58,237,0.3); } 50% { box-shadow: 0 0 40px rgba(124,58,237,0.6); } }
+.ai-panel-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; }
+.ai-panel-sub { font-size: 11px; color: var(--teal-light); }
+.ai-model-select { margin-left: auto; background: var(--glass-white-2); border: 1px solid var(--border-subtle); color: var(--text-secondary); padding: 4px 8px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; cursor: pointer; }
+.ai-model-select option { background: var(--bg-raised); }
+.ai-close { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 18px; transition: var(--transition); margin-left: 8px; }
+.ai-close:hover { color: var(--text-primary); }
+.ai-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.ai-msg { display: flex; gap: 8px; animation: msgSlide 0.3s ease; }
+.ai-msg-ai { align-items: flex-start; }
+.ai-msg-user { align-items: flex-start; flex-direction: row-reverse; }
+@keyframes msgSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.ai-msg-avatar { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; background: var(--grad-cosmic); display: flex; align-items: center; justify-content: center; font-size: 12px; }
+.ai-msg-user .ai-msg-avatar { background: var(--grad-teal); }
+.ai-bubble { padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.6; max-width: 240px; word-break: break-word; }
+.ai-msg-ai .ai-bubble { background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.2); border-top-left-radius: 4px; }
+.ai-msg-user .ai-bubble { background: rgba(13,148,136,0.12); border: 1px solid rgba(13,148,136,0.2); border-top-right-radius: 4px; text-align: right; }
+.ai-bubble strong { color: var(--purple-glow); }
+.ai-bubble code { background: rgba(124,58,237,0.15); padding: 2px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+.ai-typing-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--purple-light); animation: typingBounce 1.2s ease-in-out infinite; margin-right: 3px; }
+.ai-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.ai-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingBounce { 0%,80%,100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-6px); opacity: 1; } }
+.ai-quick-btns { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 16px; }
+.ai-quick { padding: 5px 11px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 500; cursor: pointer; background: var(--glass-white-2); color: var(--purple-glow); border: 1px solid rgba(124,58,237,0.2); transition: var(--transition); }
+.ai-quick:hover { background: rgba(124,58,237,0.15); border-color: var(--purple-core); }
+.ai-input-row { padding: 12px 16px; border-top: 1px solid var(--border-subtle); display: flex; gap: 8px; }
+.ai-input { flex: 1; padding: 9px 14px; background: var(--glass-white-2); border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); color: var(--text-primary); font-family: 'DM Sans', sans-serif; font-size: 13px; outline: none; transition: var(--transition); }
+.ai-input:focus { border-color: var(--purple-core); box-shadow: 0 0 0 3px rgba(124,58,237,0.1); }
+.ai-input::placeholder { color: var(--text-muted); }
+.ai-send { width: 36px; height: 36px; border-radius: 50%; background: var(--grad-purple); border: none; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; cursor: pointer; transition: var(--bounce); box-shadow: var(--shadow-purple); }
+.ai-send:hover { transform: scale(1.1); }
+.ai-send:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ========== AI TOGGLE ========== */
+.ai-toggle { position: fixed; right: 24px; bottom: calc(var(--player-h) + 20px); width: 50px; height: 50px; border-radius: 50%; background: var(--grad-cosmic); border: none; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; z-index: 60; box-shadow: 0 8px 32px rgba(124,58,237,0.5); transition: var(--bounce); animation: aiGlow 3s ease-in-out infinite; }
+.ai-toggle:hover { transform: scale(1.1) rotate(10deg); }
+@keyframes aiGlow { 0%,100% { box-shadow: 0 8px 32px rgba(124,58,237,0.5); } 50% { box-shadow: 0 8px 48px rgba(13,148,136,0.6); } }
+
+/* ========== AUDIO PLAYER ========== */
+.audio-player {
+  position: fixed; bottom: 0; left: 0; right: 0; height: var(--player-h);
+  background: rgba(5,5,8,0.95); backdrop-filter: var(--blur-glass); -webkit-backdrop-filter: var(--blur-glass);
+  border-top: 1px solid var(--border-subtle);
+  display: flex; align-items: center; gap: 20px; padding: 0 24px; z-index: 100;
+}
+.player-book { display: flex; align-items: center; gap: 12px; min-width: 200px; }
+.player-cover { width: 52px; height: 52px; border-radius: 10px; background: var(--grad-cosmic); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(124,58,237,0.4); }
+.player-cover.playing { animation: playerPulse 4s ease-in-out infinite; }
+@keyframes playerPulse { 0%,100% { box-shadow: 0 4px 20px rgba(124,58,237,0.4); } 50% { box-shadow: 0 4px 40px rgba(124,58,237,0.7); } }
+.player-info { min-width: 0; }
+.player-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player-author { font-size: 11px; color: var(--text-secondary); }
+.player-like { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 16px; transition: var(--transition); flex-shrink: 0; }
+.player-like.liked { color: #f43f5e; }
+.player-like:hover { color: #f43f5e; transform: scale(1.2); }
+.player-controls { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 560px; }
+.player-btns { display: flex; align-items: center; gap: 16px; }
+.ctrl-btn { background: none; border: none; cursor: pointer; color: var(--text-secondary); font-size: 15px; transition: var(--transition); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; }
+.ctrl-btn:hover { color: var(--text-primary); background: var(--glass-white-2); }
+.ctrl-btn.skip-label { font-size: 10px; font-weight: 700; color: var(--text-secondary); flex-direction: column; height: auto; gap: 2px; }
+.ctrl-play { width: 44px; height: 44px; border-radius: 50%; background: var(--grad-purple); border: none; display: flex; align-items: center; justify-content: center; color: white; font-size: 17px; cursor: pointer; transition: var(--bounce); box-shadow: var(--shadow-purple); }
+.ctrl-play:hover { transform: scale(1.1); box-shadow: 0 0 40px rgba(124,58,237,0.7); }
+.player-progress { width: 100%; display: flex; align-items: center; gap: 10px; }
+.time-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); white-space: nowrap; min-width: 36px; }
+.seek-track { flex: 1; position: relative; height: 20px; display: flex; align-items: center; cursor: pointer; }
+.seek-bg { position: absolute; inset: 8px 0; background: var(--glass-white-3); border-radius: 99px; overflow: hidden; }
+.seek-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: var(--grad-purple); border-radius: 99px; transition: width 0.1s linear; box-shadow: 0 0 8px rgba(124,58,237,0.5); }
+.seek-thumb { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--purple-light); transform: translateX(-50%); top: 50%; margin-top: -7px; transition: transform 0.15s ease, opacity 0.15s; opacity: 0; box-shadow: 0 0 10px rgba(168,85,247,0.7); }
+.seek-track:hover .seek-thumb { opacity: 1; transform: translateX(-50%) scale(1.2); }
+.seek-slider-real { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.waveform-container { display: flex; align-items: center; gap: 2px; height: 28px; }
+.wave-bar { width: 3px; border-radius: 2px; background: var(--purple-light); animation: waveAnim 1.2s ease-in-out infinite; opacity: 0.35; transition: background 0.3s ease; }
+.wave-bar:nth-child(even) { background: var(--teal-light); }
+.wave-bar.played { background: var(--purple-core); opacity: 1; }
+.wave-bar.playing-anim { opacity: 1; }
+@keyframes waveAnim { 0%,100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+.player-right { display: flex; align-items: center; gap: 12px; min-width: 200px; justify-content: flex-end; }
+.speed-btn { padding: 4px 10px; border-radius: var(--radius-pill); background: var(--glass-white-2); border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 11px; font-weight: 600; font-family: 'JetBrains Mono', monospace; cursor: pointer; transition: var(--transition); }
+.speed-btn:hover { background: rgba(124,58,237,0.15); color: var(--purple-glow); border-color: var(--purple-core); }
+.vol-row { display: flex; align-items: center; gap: 8px; }
+.vol-icon { color: var(--text-secondary); font-size: 14px; cursor: pointer; transition: var(--transition); }
+.vol-icon:hover { color: var(--text-primary); }
+.vol-slider { width: 70px; -webkit-appearance: none; appearance: none; height: 3px; background: var(--glass-white-3); border-radius: 99px; outline: none; cursor: pointer; }
+.vol-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 10px; border-radius: 50%; background: var(--teal-light); cursor: pointer; }
+
+/* ========== READER — PAGINATED ENGINE ========== */
+.reader-wrap { display: flex; flex-direction: column; height: calc(100vh - var(--navbar-h) - var(--player-h) - 60px); }
+.reader-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.reader-title-display { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reader-book { flex: 1; border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); background: var(--glass-white); backdrop-filter: blur(20px); position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 500px; }
+.reader-page-content { flex: 1; overflow-y: auto; padding: 48px 52px; font-size: var(--reader-font); line-height: 1.9; color: var(--text-primary); position: relative; min-height: 400px; }
+.reader-page-content p { margin-bottom: 1.4em; }
+.reader-page-content h1,.reader-page-content h2,.reader-page-content h3 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 0.8em; margin-top: 1.2em; background: var(--grad-cosmic); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.reader-page-content h1 { font-size: 1.6em; }
+.reader-page-content h2 { font-size: 1.3em; }
+.reader-page-content h3 { font-size: 1.1em; }
+.reader-page-content blockquote { border-left: 3px solid var(--purple-core); padding: 12px 20px; background: rgba(124,58,237,0.08); border-radius: 0 10px 10px 0; margin: 1.5em 0; font-style: italic; color: var(--text-secondary); }
+.reader-page-flip { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-top: 1px solid var(--border-subtle); }
+.page-nav-btn { padding: 8px 20px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid var(--border-mid); background: var(--glass-white-2); color: var(--text-secondary); transition: var(--bounce); display: flex; align-items: center; gap: 6px; }
+.page-nav-btn:hover:not(:disabled) { background: rgba(124,58,237,0.15); color: var(--purple-glow); border-color: var(--purple-core); transform: scale(1.03); }
+.page-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.page-info-center { text-align: center; }
+.page-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-secondary); }
+.page-progress-mini { height: 3px; width: 140px; background: var(--glass-white-3); border-radius: 99px; overflow: hidden; margin: 4px auto 0; }
+.page-progress-mini-fill { height: 100%; background: var(--grad-cosmic); border-radius: 99px; transition: width 0.5s ease; }
+.reading-time-est { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+/* Page transition */
+.reader-page-content.page-exit { animation: pageExit 0.22s ease forwards; }
+.reader-page-content.page-enter { animation: pageEnter 0.28s ease forwards; }
+@keyframes pageExit { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-30px); } }
+@keyframes pageEnter { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+.reader-page-content.page-exit-rev { animation: pageExitRev 0.22s ease forwards; }
+.reader-page-content.page-enter-rev { animation: pageEnterRev 0.28s ease forwards; }
+@keyframes pageExitRev { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(30px); } }
+@keyframes pageEnterRev { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+/* Karaoke word highlight */
+.word-span { display: inline; cursor: pointer; border-radius: 3px; transition: background 0.15s, color 0.15s; }
+.word-span:hover { background: rgba(124,58,237,0.15); }
+.word-span.word-active { background: rgba(124,58,237,0.35); color: #fff; box-shadow: 0 0 8px rgba(124,58,237,0.4); border-radius: 4px; }
+.word-span.sentence-active { background: rgba(13,148,136,0.12); border-radius: 4px; }
+
+/* ========== HIGHLIGHTS ========== */
+.highlight-card { background: var(--glass-white); border: 1px solid var(--border-subtle); border-left: 3px solid var(--purple-core); border-radius: var(--radius-lg); padding: 16px 20px; margin-bottom: 12px; transition: var(--transition); }
+.highlight-card:hover { border-color: var(--border-mid); transform: translateX(4px); }
+.highlight-text { font-size: 14px; line-height: 1.7; margin-bottom: 8px; font-style: italic; }
+.highlight-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+
+/* ========== ACTIVITY CHART ========== */
+.activity-chart { display: flex; align-items: flex-end; gap: 12px; height: 140px; padding: 16px; background: var(--glass-white); border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); }
+.chart-bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; height: 100%; justify-content: flex-end; }
+.chart-bar { width: 100%; background: var(--grad-cosmic); border-radius: 6px 6px 0 0; transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1); cursor: pointer; position: relative; }
+.chart-bar:hover { filter: brightness(1.3); }
+.chart-label { font-size: 10px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+
+/* ========== SETTINGS ========== */
+.settings-grid { display: grid; gap: 16px; max-width: 640px; }
+.settings-card { background: var(--glass-white); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 24px; }
+.settings-card h3 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 18px; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-secondary); padding: 8px 0; border-bottom: 1px solid var(--border-subtle); }
+.setting-row:last-child { border-bottom: none; }
+.setting-row label { flex: 1; }
+.setting-control { margin-left: 16px; }
+.setting-control input[type="range"] { width: 120px; accent-color: var(--purple-core); }
+.setting-control select { background: var(--bg-raised); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 6px 12px; border-radius: 8px; font-family: inherit; font-size: 12px; outline: none; }
+.toggle-switch { position: relative; width: 40px; height: 22px; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-slider { position: absolute; inset: 0; background: var(--glass-white-3); border-radius: 22px; cursor: pointer; transition: var(--transition); border: 1px solid var(--border-mid); }
+.toggle-slider::before { content: ''; position: absolute; height: 16px; width: 16px; left: 2px; top: 2px; background: var(--text-muted); border-radius: 50%; transition: var(--transition); }
+.toggle-switch input:checked + .toggle-slider { background: rgba(124,58,237,0.3); border-color: var(--purple-core); }
+.toggle-switch input:checked + .toggle-slider::before { transform: translateX(18px); background: var(--purple-light); }
+
+/* ========== SETTINGS VOICE GRID ========== */
+.settings-voice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.settings-voice-card {
+  padding: 14px 12px; border-radius: var(--radius-lg);
+  background: var(--glass-white); border: 1px solid var(--border-subtle);
+  cursor: pointer; transition: var(--transition); text-align: center;
+  position: relative; overflow: hidden;
+}
+.settings-voice-card::before { content: ''; position: absolute; inset: 0; background: var(--grad-purple); opacity: 0; transition: opacity 0.3s; }
+.settings-voice-card:hover { border-color: var(--border-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.settings-voice-card.active { border-color: var(--purple-core); background: linear-gradient(135deg, rgba(124,58,237,0.18), rgba(13,148,136,0.12)); box-shadow: 0 0 20px rgba(124,58,237,0.25); }
+.settings-voice-card.active .svc-check { opacity: 1; }
+.svc-emoji { font-size: 26px; margin-bottom: 8px; display: block; }
+.svc-name { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.svc-lang { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.svc-check { position: absolute; top: 7px; right: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--grad-purple); display: flex; align-items: center; justify-content: center; font-size: 9px; color: white; opacity: 0; transition: opacity 0.2s; }
+
+/* ========== TOAST ========== */
+.toast-container { position: fixed; top: calc(var(--navbar-h) + 16px); right: 24px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
+.toast { padding: 12px 18px; border-radius: var(--radius-lg); background: var(--bg-raised); border: 1px solid var(--border-mid); backdrop-filter: var(--blur-glass); box-shadow: var(--shadow-float); display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; animation: toastIn 0.4s cubic-bezier(0.34,1.56,0.64,1); max-width: 320px; }
+.toast.hide { animation: toastOut 0.3s ease forwards; }
+@keyframes toastIn { from { opacity:0; transform: translateX(100%); } to { opacity:1; transform: translateX(0); } }
+@keyframes toastOut { to { opacity:0; transform: translateX(100%); } }
+
+/* ========== LOADING SHIMMER ========== */
+.loading-shimmer { background: linear-gradient(90deg, var(--glass-white) 25%, var(--glass-white-2) 50%, var(--glass-white) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius-md); }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* ========== EMPTY STATE ========== */
+.empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+.empty-state-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.4; }
+.empty-state-text { font-size: 15px; }
+
+/* ========== MISC ========== */
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gradient-text { background: var(--grad-cosmic); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.divider { height: 1px; background: var(--border-subtle); margin: 32px 0; }
+.mb-8 { margin-bottom: 8px; } .mb-16 { margin-bottom: 16px; } .mb-24 { margin-bottom: 24px; } .mb-32 { margin-bottom: 32px; } .mb-40 { margin-bottom: 40px; }
+.tamil-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: var(--radius-pill); background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.2); font-size: 11px; color: var(--gold-glow); }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1100px) { .stats-row { grid-template-columns: repeat(2, 1fr); } .hero-stats { display: none; } }
+@media (max-width: 900px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { transform: translateX(-100%); width: 240px; }
+  .sidebar.mob-open { transform: translateX(0); }
+  .main { margin-left: 0; padding: 20px 16px; }
+  .hero-banner { flex-direction: column; text-align: center; }
+  .hero-actions { justify-content: center; }
+  .book-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .nav-search { display: none; }
+  .continue-row { grid-template-columns: 1fr; }
+  .reader-page-content { padding: 24px 24px; }
+  .ai-panel { width: 100%; }
+}
+@media (max-width: 600px) {
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .audio-player { padding: 0 12px; gap: 10px; }
+  .player-book { min-width: auto; }
+  .player-right { display: none; }
+  .waveform-container { display: none; }
+}
+
+/* ========== CHAPTER LIST ========== */
+#chapterListContainer { margin-top: 24px; }
+.chapter-list-header { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 12px; background: var(--grad-cosmic); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.chapter-list { display: flex; flex-direction: column; gap: 8px; max-height: 340px; overflow-y: auto; padding-right: 4px; }
+.chapter-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px; border-radius: var(--radius-md);
+  background: var(--glass-white); border: 1px solid var(--border-subtle);
+  cursor: pointer; transition: var(--transition);
+  backdrop-filter: blur(10px);
+}
+.chapter-card:hover {
+  background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(13,148,136,0.08));
+  border-color: rgba(124,58,237,0.3);
+  transform: translateX(4px);
+  box-shadow: 0 4px 20px rgba(124,58,237,0.15);
+}
+.chapter-num {
+  flex-shrink: 0; width: 40px; height: 40px; border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(13,148,136,0.2));
+  border: 1px solid rgba(124,58,237,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+  color: var(--purple-glow); text-align: center; line-height: 1.2;
+}
+.chapter-info { flex: 1; min-width: 0; }
+.chapter-title { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-primary); }
+.chapter-preview { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chapter-play-icon { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.25); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--purple-glow); transition: var(--transition); opacity: 0; }
+.chapter-card:hover .chapter-play-icon { opacity: 1; background: var(--grad-purple); color: white; transform: scale(1.1); }
+</style>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-noise"></div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="mobile-menu-btn" onclick="toggleSidebar()">&#9776;</button>
+    <div class="nav-logo">
+      <div class="nav-logo-icon">&#128218;</div>
+      ReadWise AI
+    </div>
+  </div>
+  <div class="nav-search">
+    <span class="nav-search-icon">&#128269;</span>
+    <input type="text" placeholder="Search books, authors, genres..." id="globalSearch" oninput="handleSearch(this.value)" onblur="setTimeout(()=>hideSearchDrop(),200)" onfocus="if(this.value)handleSearch(this.value)">
+    <div class="search-results-dropdown" id="searchDrop"></div>
+  </div>
+  <div class="nav-right">
+    <span class="tamil-badge">&#127470;&#127475; Tamil</span>
+    <button class="nav-btn nav-btn-ghost" onclick="showSection('library')">My Library</button>
+    <button class="nav-btn nav-btn-primary" onclick="showSection('upload')">+ Upload</button>
+    <div class="nav-avatar" title="Profile">RW</div>
+  </div>
+</nav>
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Discover</div>
+      <div class="sidebar-item active" id="nav-home" onclick="showSection('home')">
+        <span class="sidebar-icon">&#127968;</span> Home
+      </div>
+      <div class="sidebar-item" id="nav-library" onclick="showSection('library')">
+        <span class="sidebar-icon">&#128218;</span> My Library
+        <span class="sidebar-badge" id="libCount">0</span>
+      </div>
+      <div class="sidebar-item" id="nav-trending" onclick="showSection('trending')">
+        <span class="sidebar-icon">&#128293;</span> Trending
+      </div>
+      <div class="sidebar-item" id="nav-ai-picks" onclick="showSection('ai-picks')">
+        <span class="sidebar-icon">&#10024;</span> AI Picks
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Read &amp; Listen</div>
+      <div class="sidebar-item" id="nav-reader" onclick="showSection('reader')">
+        <span class="sidebar-icon">&#128214;</span> Reader
+      </div>
+      <div class="sidebar-item" id="nav-audiobooks" onclick="showSection('audiobooks')">
+        <span class="sidebar-icon">&#127911;</span> Audiobooks
+      </div>
+      <div class="sidebar-item" id="nav-highlights" onclick="showSection('highlights')">
+        <span class="sidebar-icon">&#10024;</span> Highlights
+        <span class="sidebar-badge" id="hlCount">0</span>
+      </div>
+      <div class="sidebar-item" id="nav-upload" onclick="showSection('upload')">
+        <span class="sidebar-icon">&#128228;</span> Upload
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Insights</div>
+      <div class="sidebar-item" id="nav-stats" onclick="showSection('stats')">
+        <span class="sidebar-icon">&#128202;</span> Stats
+      </div>
+      <div class="sidebar-item" onclick="toggleAI()">
+        <span class="sidebar-icon">&#129302;</span> AI Assistant
+      </div>
+      <div class="sidebar-item" id="nav-settings" onclick="showSection('settings')">
+        <span class="sidebar-icon">&#9881;&#65039;</span> Settings
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="mainContent">
+
+    <!-- HOME -->
+    <div class="content-section active-section" id="section-home">
+      <div class="hero-banner" id="heroBanner">
+        <div class="hero-book-cover gc-1" id="heroCover">&#129680;</div>
+        <div class="hero-content">
+          <div class="hero-tag">&#127381; Continue Listening</div>
+          <h1 class="hero-title" id="heroTitle">The Pragmatic Programmer</h1>
+          <p class="hero-author" id="heroAuthor">David Thomas &amp; Andrew Hunt &bull; Technology</p>
+          <div class="hero-progress">
+            <div class="progress-label"><span id="heroChapter">Chapter 7 of 18</span><span id="heroPercent">67%</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="heroFill" style="width:67%"></div></div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="playCurrentBook()">&#9654;&nbsp; Resume</button>
+            <button class="btn btn-secondary" onclick="showSection('reader')">&#128214;&nbsp; Read</button>
+            <button class="btn btn-teal" onclick="quickAI('Summarize my current book: ' + (APP.state.currentBook ? APP.state.currentBook.title : ''))">&#10024;&nbsp; AI Summary</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-icon">&#128214;</div><div class="stat-num" id="statBooks">0</div><div class="stat-label">Books in Library</div><div class="stat-trend" id="statBooksT">Start reading!</div></div>
+        <div class="stat-card"><div class="stat-icon">&#9200;</div><div class="stat-num" id="statHours">0h</div><div class="stat-label">Total Listen Time</div><div class="stat-trend" id="statHoursT">&#8593; Growing!</div></div>
+        <div class="stat-card"><div class="stat-icon">&#128293;</div><div class="stat-num" id="statStreak">0</div><div class="stat-label">Day Streak</div><div class="stat-trend" id="statStreakT">&#127881; Keep going!</div></div>
+        <div class="stat-card"><div class="stat-icon">&#10024;</div><div class="stat-num" id="statHighlights">0</div><div class="stat-label">Highlights Saved</div><div class="stat-trend" id="statHlT">Select text to highlight</div></div>
+      </div>
+
+      <div class="section-header mb-16"><div><h2 class="section-title">Reading Streak</h2><p class="section-sub">Keep your momentum going</p></div></div>
+      <div class="streak-row" id="streakRow"></div>
+
+      <div class="section-header mb-16"><div><h2 class="section-title">Continue Reading</h2></div><span class="view-all" onclick="showSection('library')">View all</span></div>
+      <div class="continue-row" id="continueRow"></div>
+
+      <div class="section-header mb-16"><div><h2 class="section-title">Trending Books</h2></div><span class="view-all" onclick="showSection('trending')">See more</span></div>
+      <div class="genre-row" id="genreRow"></div>
+      <div class="book-grid" id="trendingGrid"></div>
+    </div>
+
+    <!-- LIBRARY -->
+    <div class="content-section" id="section-library">
+      <div class="section-header mb-24"><div><h2 class="section-title">My Library</h2><p class="section-sub" id="libSubtitle">Your personal reading collection</p></div><button class="btn btn-primary" onclick="showSection('upload')">+ Add Book</button></div>
+      <div class="genre-row" id="libFilter"></div>
+      <div class="book-grid" id="libraryGrid"></div>
+      <div class="empty-state" id="libEmpty" style="display:none"><div class="empty-state-icon">&#128218;</div><div class="empty-state-text">No books yet. Upload some to get started!</div></div>
+    </div>
+
+    <!-- TRENDING -->
+    <div class="content-section" id="section-trending">
+      <div class="section-header mb-24"><div><h2 class="section-title">Trending Now &#128293;</h2><p class="section-sub">What everyone's reading this week</p></div></div>
+      <div class="genre-row" id="trendFilter"></div>
+      <div class="book-grid" id="trendingFullGrid"></div>
+    </div>
+
+    <!-- AI PICKS -->
+    <div class="content-section" id="section-ai-picks">
+      <div class="section-header mb-24"><div><h2 class="section-title">&#10024; AI Recommendations</h2><p class="section-sub">Curated just for you by ReadWise AI</p></div><button class="btn btn-primary" onclick="regenerateAIPicks()">&#8635; Refresh</button></div>
+      <div class="book-grid" id="aiPicksGrid"></div>
+    </div>
+
+    <!-- UPLOAD -->
+    <div class="content-section" id="section-upload">
+      <div class="section-header mb-24"><div><h2 class="section-title">Upload Books</h2><p class="section-sub">Add PDF, EPUB, TXT, or audio files</p></div></div>
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()"
+        ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+        <span class="upload-icon">&#128228;</span>
+        <h3 class="upload-title">Drop your books here</h3>
+        <p class="upload-sub">Drag &amp; drop files or click to browse your device</p>
+        <div class="upload-formats">
+          <span class="format-badge fmt-pdf">PDF</span>
+          <span class="format-badge fmt-epub">EPUB</span>
+          <span class="format-badge fmt-txt">TXT</span>
+          <span class="format-badge fmt-mp3">MP3 / M4A</span>
+        </div>
+        <div class="upload-progress-wrap" id="uploadProgress">
+          <div class="upload-progress-bar"><div class="upload-progress-fill" id="uploadFill"></div></div>
+          <div class="upload-status" id="uploadStatus">Processing...</div>
+        </div>
+        <input type="file" id="fileInput" accept=".pdf,.epub,.txt,.mp3,.m4a,.wav" style="display:none" multiple onchange="handleFileInput(event)">
+      </div>
+      <div class="section-header mb-16"><div><h2 class="section-title">Select AI Voice</h2></div></div>
+      <div class="voice-selector" id="voiceSelector"></div>
+      <div class="section-header mb-16" style="margin-top:32px"><div><h2 class="section-title">Recently Uploaded</h2></div></div>
+      <div class="book-grid" id="uploadedGrid"></div>
+    </div>
+
+    <!-- READER — PAGINATED -->
+    <div class="content-section" id="section-reader">
+      <div class="reader-wrap">
+        <div class="reader-toolbar">
+          <div class="reader-title-display" id="readerTitleDisplay">Select a book to read</div>
+          <button class="btn btn-secondary" style="font-size:12px;padding:7px 14px" onclick="APP.reader.decFont()">A-</button>
+          <button class="btn btn-secondary" style="font-size:12px;padding:7px 14px" onclick="APP.reader.incFont()">A+</button>
+          <button class="btn btn-teal" style="font-size:12px;padding:7px 14px" onclick="APP.reader.highlightSelection()">&#10024; Highlight</button>
+          <button class="btn btn-primary" style="font-size:12px;padding:7px 14px" onclick="quickAI('Summarize the book: ' + (APP.state.currentBook ? APP.state.currentBook.title : 'current book'))">&#129302; AI Summary</button>
+        </div>
+        <div class="reader-book">
+          <div class="reader-page-content" id="readerPageContent">
+            <div class="empty-state" style="padding:80px 20px"><div class="empty-state-icon">&#128214;</div><div class="empty-state-text">Select a book from your library to start reading</div></div>
+          </div>
+          <div class="reader-page-flip">
+            <button class="page-nav-btn" id="prevPageBtn" onclick="APP.reader.prevPage()" disabled>&#8592; Previous</button>
+            <div class="page-info-center">
+              <div class="page-num" id="pageNum">— / —</div>
+              <div class="page-progress-mini"><div class="page-progress-mini-fill" id="pageProgressFill" style="width:0%"></div></div>
+              <div class="reading-time-est" id="readingTimeEst"></div>
+            </div>
+            <button class="page-nav-btn" id="nextPageBtn" onclick="APP.reader.nextPage()" disabled>Next &#8594;</button>
+          </div>
+        </div>
+        <!-- Chapter List -->
+        <div id="chapterListContainer" style="display:none">
+          <div class="chapter-list-header" id="chapterListTitle">Chapters</div>
+          <div class="chapter-list" id="chapterList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIOBOOKS -->
+    <div class="content-section" id="section-audiobooks">
+      <div class="section-header mb-24"><div><h2 class="section-title">Audiobooks &#127911;</h2><p class="section-sub">Listen to your books with premium AI voices</p></div></div>
+      <div class="book-grid" id="audiobookGrid"></div>
+    </div>
+
+    <!-- HIGHLIGHTS -->
+    <div class="content-section" id="section-highlights">
+      <div class="section-header mb-24"><div><h2 class="section-title">&#10024; My Highlights</h2><p class="section-sub">Your best captured moments</p></div><button class="btn btn-secondary" onclick="exportHighlights()">Export</button></div>
+      <div id="highlightsList"></div>
+    </div>
+
+    <!-- STATS -->
+    <div class="content-section" id="section-stats">
+      <div class="section-header mb-24"><div><h2 class="section-title">Reading Statistics &#128202;</h2></div></div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-icon">&#128214;</div><div class="stat-num" id="statBooks2">0</div><div class="stat-label">Books in Library</div></div>
+        <div class="stat-card"><div class="stat-icon">&#9200;</div><div class="stat-num" id="statHours2">0h</div><div class="stat-label">Hours Listened</div></div>
+        <div class="stat-card"><div class="stat-icon">&#128293;</div><div class="stat-num" id="statStreak2">0</div><div class="stat-label">Day Streak</div></div>
+        <div class="stat-card"><div class="stat-icon">&#128257;</div><div class="stat-num" id="statPages">0</div><div class="stat-label">Pages Read</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="section-header mb-16"><div><h2 class="section-title">Weekly Reading Activity</h2></div></div>
+      <div class="activity-chart" id="activityChart"></div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="content-section" id="section-settings">
+      <div class="section-header mb-24"><div><h2 class="section-title">Settings &#9881;&#65039;</h2></div></div>
+      <div class="settings-grid">
+        <div class="settings-card">
+          <h3>Reading Preferences</h3>
+          <div class="setting-row"><label>Font Size (<span id="fontSizeLabel">17</span>px)</label><div class="setting-control"><input type="range" min="13" max="26" value="17" id="fontSizeRange" oninput="APP.settings.setFontSize(this.value)"></div></div>
+          <div class="setting-row"><label>Theme</label><div class="setting-control"><select id="themeSelect" onchange="APP.settings.setTheme(this.value)"><option value="dark-cosmos">Dark Cosmos</option><option value="deep-ocean">Deep Ocean</option><option value="midnight">Midnight</option></select></div></div>
+          <div class="setting-row"><label>Language</label><div class="setting-control"><select id="langSelect" onchange="APP.settings.setLanguage(this.value)"><option value="en">English</option><option value="ta">Tamil (தமிழ்)</option></select></div></div>
+        </div>
+        <div class="settings-card">
+          <h3>Playback</h3>
+          <div class="setting-row"><label>Playback Speed (<span id="speedLabel">1.0</span>x)</label><div class="setting-control"><input type="range" min="0.5" max="3" step="0.25" value="1" id="speedRange" oninput="APP.settings.setSpeed(this.value)"></div></div>
+          <div class="setting-row"><label>Autoplay Next</label><div class="setting-control"><label class="toggle-switch"><input type="checkbox" id="autoplayToggle" onchange="APP.settings.setAutoplay(this.checked)"><span class="toggle-slider"></span></label></div></div>
+          <div class="setting-row"><label>Volume (<span id="volLabel">80</span>%)</label><div class="setting-control"><input type="range" min="0" max="100" value="80" id="volRange" oninput="APP.settings.setVolume(this.value)"></div></div>
+        </div>
+        <div class="settings-card" id="settingsVoiceCard">
+          <h3>&#127908; AI Reader Voice</h3>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px;line-height:1.6">Choose the voice used when reading books aloud. Voices depend on your device and browser.</p>
+          <div style="position:relative;margin-bottom:14px;">
+            <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--text-muted);pointer-events:none;">&#128269;</span>
+            <input type="text" id="voiceSearch" placeholder="Search voices by name or language…"
+              oninput="APP.settings.filterVoices(this.value)"
+              style="width:100%;padding:9px 12px 9px 34px;background:var(--glass-white-2);border:1px solid var(--border-subtle);border-radius:var(--radius-pill);color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:var(--transition);"
+              onfocus="this.style.borderColor='var(--purple-core)';this.style.boxShadow='0 0 0 3px rgba(124,58,237,0.15)'"
+              onblur="this.style.borderColor='';this.style.boxShadow=''">
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;" id="voiceCount"></div>
+          <div class="settings-voice-grid" id="settingsVoiceGrid">
+            <div style="color:var(--text-muted);font-size:12px;padding:12px 0">Loading voices…</div>
+          </div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle);">
+            <div class="setting-row" style="border:none;padding:0">
+              <label>Voice Pitch (<span id="pitchLabel">1.0</span>)</label>
+              <div class="setting-control"><input type="range" min="0.5" max="2" step="0.1" value="1" id="pitchRange" oninput="APP.settings.setPitch(this.value)"></div>
+            </div>
+            <div class="setting-row" style="border:none;padding-top:10px">
+              <label>Test Voice</label>
+              <button class="btn btn-teal" style="font-size:12px;padding:7px 18px" onclick="APP.settings.testVoice()">&#9654; Preview</button>
+            </div>
+          </div>
+        </div>
+        <div class="settings-card">
+          <h3>About</h3>
+          <div class="setting-row"><label>Version</label><span style="color:var(--text-secondary);font-size:13px">ReadWise AI v2.1</span></div>
+          <div class="setting-row"><label>Export Highlights</label><button class="btn btn-secondary" style="font-size:12px;padding:7px 14px" onclick="exportHighlights()">Export TXT</button></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- AI PANEL -->
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-panel-header">
+    <div class="ai-avatar">&#129302;</div>
+    <div>
+      <div class="ai-panel-title">ReadWise AI</div>
+      <div class="ai-panel-sub" id="aiStatus">&#9679; Online &bull; Tamil + English</div>
+    </div>
+    <select class="ai-model-select" id="modelSelect" onchange="APP.ai.setModel(this.value)">
+      <option value="openai/gpt-4o-mini">GPT-4o Mini</option>
+      <option value="openai/gpt-4o">GPT-4o</option>
+      <option value="anthropic/claude-3-haiku">Claude Haiku</option>
+      <option value="meta-llama/llama-3.1-8b-instruct:free">Llama Free</option>
+    </select>
+    <button class="ai-close" onclick="toggleAI()">&#10005;</button>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="ai-msg ai-msg-ai">
+      <div class="ai-msg-avatar">&#129302;</div>
+      <div class="ai-bubble">Hi! I'm ReadWise AI &#127775;<br>I can summarize books, explain concepts, generate flashcards, and recommend reads. Ask me anything in English or Tamil!</div>
+    </div>
+  </div>
+  <div class="ai-quick-btns">
+    <button class="ai-quick" onclick="quickAI('Summarize my current book')">Summarize</button>
+    <button class="ai-quick" onclick="quickAI('Recommend 3 books based on my reading history')">Recommend</button>
+    <button class="ai-quick" onclick="quickAI('Generate 5 flashcard Q&A from my current book')">Flashcards</button>
+    <button class="ai-quick" onclick="quickAI('What are the key lessons from my current book?')">Key Lessons</button>
+  </div>
+  <div class="ai-input-row">
+    <input type="text" class="ai-input" id="aiInput" placeholder="Ask ReadWise AI...">
+    <button class="ai-send" id="aiSendBtn" onclick="APP.ai.sendMessage()">&#10148;</button>
+  </div>
+</div>
+
+<button class="ai-toggle" onclick="toggleAI()" title="AI Assistant">&#129302;</button>
+
+<!-- AUDIO PLAYER -->
+<div class="audio-player" id="audioPlayer">
+  <div class="player-book">
+    <div class="player-cover gc-1" id="playerCover">&#129680;</div>
+    <div class="player-info">
+      <div class="player-title" id="playerTitle">The Pragmatic Programmer</div>
+      <div class="player-author" id="playerAuthor">David Thomas</div>
+    </div>
+    <button class="player-like" id="likeBtn" onclick="APP.player.toggleLike()">&#9825;</button>
+  </div>
+
+  <div class="player-controls">
+    <div class="player-btns">
+      <button class="ctrl-btn" onclick="APP.player.prevBook()" title="Previous">&#9664;&#9664;</button>
+      <button class="ctrl-btn" onclick="APP.player.seekBack()" title="-10s" style="font-size:11px;flex-direction:column;height:auto;gap:1px">
+        <span style="font-size:14px">&#8634;</span><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">10s</span>
+      </button>
+      <button class="ctrl-play" id="playBtn" onclick="APP.player.togglePlay()">&#9654;</button>
+      <button class="ctrl-btn" onclick="APP.player.seekForward()" title="+10s" style="font-size:11px;flex-direction:column;height:auto;gap:1px">
+        <span style="font-size:14px">&#8635;</span><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">10s</span>
+      </button>
+      <button class="ctrl-btn" onclick="APP.player.nextBook()" title="Next">&#9654;&#9654;</button>
+    </div>
+    <div class="player-progress">
+      <span class="time-label" id="currentTime">0:00</span>
+      <div class="waveform-container" id="waveform"></div>
+      <div class="seek-track" id="seekTrack">
+        <div class="seek-bg"><div class="seek-fill" id="seekFill"></div></div>
+        <div class="seek-thumb" id="seekThumb"></div>
+        <input type="range" class="seek-slider-real" id="seekSlider" min="0" max="1000" value="0" oninput="APP.player.seekTo(this.value/1000)">
+      </div>
+      <span class="time-label" id="totalTime">0:00</span>
+    </div>
+  </div>
+
+  <div class="player-right">
+    <button class="speed-btn" id="speedBtn" onclick="APP.player.cycleSpeed()">1.0x</button>
+    <div class="vol-row">
+      <span class="vol-icon" id="volIcon" onclick="APP.player.toggleMute()">&#128266;</span>
+      <input type="range" class="vol-slider" id="volSlider" min="0" max="100" value="80" oninput="APP.player.setVolume(this.value)">
+    </div>
+  </div>
+</div>
+
+<audio id="audioEl" style="display:none"></audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script>
+// ============================================================
+//  READWISE AI — PRODUCTION ENGINE v2.1
+//  Robust Speech Engine, Chapter Support, Keep-Alive
+// ============================================================
+
+// ---- SAMPLE BOOKS WITH REAL CHAPTERS ----
+const SAMPLE_BOOKS = [
+  { id:1, title:'The Pragmatic Programmer', author:'David Thomas', emoji:'&#129680;', genre:'Tech', rating:4.8, progress:67, gc:'gc-1', tag:'trending',
+    chapters:[
+      { title:'Chapter 1: A Pragmatic Philosophy', text:'The greatest weakness of most humans is their hesitancy to tell others how they must change. A pragmatic philosophy begins with the mindset that you control your destiny as a developer. You must care about your craft and think about what you are doing.' },
+      { title:'Chapter 2: A Pragmatic Approach', text:'The DRY principle — Don\'t Repeat Yourself — is one of the most powerful tools in software development. Every piece of knowledge must have a single, unambiguous, authoritative representation within a system. When you violate DRY, you spawn endless contradictions.' },
+      { title:'Chapter 3: The Basic Tools', text:'Many new programmers make the mistake of adopting a single power tool and never learning anything else. Tools amplify your talent, and the better your tools, the more productive you can be. A woodsmith can be defined partly by the quality of their tools.' },
+      { title:'Chapter 4: Pragmatic Paranoia', text:'Pragmatic Programmers don\'t trust themselves, either. Knowing that no one writes perfect code, including themselves, they build defenses against their own mistakes. You can\'t write perfect software. Did that hurt? It shouldn\'t. Accept it as an axiom of life.' },
+      { title:'Chapter 5: Bend, or Break', text:'Life doesn\'t stand still. Neither can the code we write. There are some architectural techniques that can help make our code bend without breaking. Decoupling and the Law of Demeter are fundamental principles for writing flexible software.' },
+      { title:'Chapter 6: While You Are Coding', text:'Conventional wisdom says that once a project is in the coding phase, the work is mostly mechanical, translating design into executable statements. We think that this attitude is the single biggest reason that software projects fail. Coding is not mechanical.' },
+      { title:'Chapter 7: Before the Project', text:'The requirements rarely lie on the surface. Normally they are buried deep beneath layers of assumptions, misconceptions, and politics. A great developer must be an archaeologist, uncovering the real needs hidden under the stated requirements.' },
+      { title:'Chapter 8: Pragmatic Projects', text:'As soon as you have more than one person working on a project, you need to establish some ground rules and delegate parts of the project accordingly. This becomes especially important with larger teams.' },
+    ]
+  },
+  { id:2, title:'Atomic Habits', author:'James Clear', emoji:'&#9889;', genre:'Self-Help', rating:4.9, progress:30, gc:'gc-2', tag:'new',
+    chapters:[
+      { title:'Chapter 1: The Surprising Power of Atomic Habits', text:'Changes that seem small and unimportant at first will compound into remarkable results if you are willing to stick with them for years. We all deal with setbacks but in the long run, the quality of our lives often depends on the quality of our habits.' },
+      { title:'Chapter 2: How Your Habits Shape Your Identity', text:'The most effective way to change your habits is to focus not on what you want to achieve, but on who you wish to become. Your identity emerges out of your habits. Every action is a vote for the type of person you wish to become.' },
+      { title:'Chapter 3: How to Build Better Habits', text:'The process of building a habit can be divided into four simple steps: cue, craving, response, and reward. This four-step pattern is the backbone of every habit, and your brain runs through these steps in the same order each time.' },
+      { title:'Chapter 4: The Man Who Didn\'t Look Right', text:'A habit is a behavior that has been repeated enough times to become automatic. You do not rise to the level of your goals. You fall to the level of your systems. Your goal is your desired outcome. Your system is the collection of daily habits.' },
+      { title:'Chapter 5: The Best Way to Start a New Habit', text:'Implementation intentions and habit stacking are among the most practical strategies for building new habits. The simple act of planning when and where you will perform a new habit doubles or triples your chances of following through.' },
+      { title:'Chapter 6: Motivation Is Overrated', text:'Many people think they lack motivation when what they really lack is clarity. It is not always obvious when and where to take action. Some people spend their entire lives waiting for the time to be right to make an improvement.' },
+      { title:'Chapter 7: The Secret to Self-Control', text:'Disciplined people are better at structuring their lives in a way that does not require heroic willpower and self-control. In other words, they spend less time in tempting situations. The people with the best self-control are typically the ones who need to use it the least.' },
+      { title:'Chapter 8: How to Make a Habit Irresistible', text:'The more attractive an opportunity is, the more likely it is to become habit-forming. Temptation bundling works by linking an action you want to do with an action you need to do. You are more likely to find a behavior attractive if you get to do one of your favorite things at the same time.' },
+    ]
+  },
+  { id:3, title:'Deep Work', author:'Cal Newport', emoji:'&#129504;', genre:'Productivity', rating:4.7, progress:0, gc:'gc-3', tag:'',
+    chapters:[
+      { title:'Chapter 1: Deep Work Is Valuable', text:'The ability to perform deep work is becoming increasingly rare at exactly the same time it is becoming increasingly valuable in our economy. As a consequence, the few who cultivate this skill, and then make it the core of their working life, will thrive.' },
+      { title:'Chapter 2: Deep Work Is Rare', text:'Big trends in business today actively decrease people\'s ability to perform deep work, even though the benefits of doing so would be greatly valuable to them. The reason knowledge workers are losing their ability to go deep has less to do with distraction than with the fact that unbroken concentration is now seen as optional.' },
+      { title:'Chapter 3: Deep Work Is Meaningful', text:'A commitment to deep work is not a moral stance and it\'s not a philosophical statement — it is instead a pragmatic recognition that the ability to concentrate is a skill that gets valuable things done. Human beings, it seems, are at their best when immersed deeply in something challenging.' },
+      { title:'Chapter 4: Work Deeply', text:'You have a finite amount of willpower that becomes depleted as you use it. Your will, in other words, is not a manifestation of your character that you can deploy without limit; it\'s instead like a muscle that tires. The key is to develop rituals and routines to minimize the friction in transitioning into and out of deep work states.' },
+      { title:'Chapter 5: Embrace Boredom', text:'The ability to concentrate intensely is a skill that must be trained. This idea might sound obvious once stated, but it represents a departure from how most people understand such matters. In my experience, it\'s common to treat undistracted concentration as a habit like going to the gym.' },
+      { title:'Chapter 6: Quit Social Media', text:'The internet is like a vast, beautiful, and wonderfully fascinating wilderness that is however full of misleading trails and distractions. The key is not to eliminate social media entirely, but to use it deliberately, selectively, and to understand the real costs of constant digital connection.' },
+      { title:'Chapter 7: Drain the Shallows', text:'Shallow work is noncognitively demanding logistical-style tasks, often performed while distracted. Treat shallow work with suspicion because its damage is often vastly underestimated and its importance overestimated. Identify the shallow and minimize it.' },
+    ]
+  },
+  { id:4, title:'The Lean Startup', author:'Eric Ries', emoji:'&#128640;', genre:'Business', rating:4.6, progress:55, gc:'gc-4', tag:'trending',
+    chapters:[
+      { title:'Chapter 1: Start', text:'Entrepreneurship is a kind of management. Not the dull, slow kind that conjures up images of bureaucracy and hierarchy, but a new kind of management specifically geared to confront the extreme uncertainty that startups face.' },
+      { title:'Chapter 2: Define', text:'A startup is a human institution designed to create a new product or service under conditions of extreme uncertainty. This definition is not about size, sector, or stage. A startup can be any entity — a new company, a business unit within a larger company, or even a government agency.' },
+      { title:'Chapter 3: Learn', text:'The fundamental activity of a startup is to turn ideas into products, measure how customers respond, and then learn whether to pivot or persevere. All successful startup processes should be geared to accelerate that feedback loop.' },
+      { title:'Chapter 4: Experiment', text:'If the fundamental goal of entrepreneurship is to engage in organization building under conditions of extreme uncertainty, its most vital function is learning. Learning what customers really want matters more than any clever strategy.' },
+      { title:'Chapter 5: Leap', text:'Every business plan begins with a set of assumptions. It lays out a strategy that takes those assumptions as a given and proceeds to show how to achieve the company\'s vision. Most of these assumptions are untested. The goal is to test them quickly.' },
+      { title:'Chapter 6: Test', text:'An MVP is not necessarily a small or cheap version of your final product. It is the fastest way to get through the Build-Measure-Learn feedback loop with the minimum amount of effort. The goal of the MVP is to begin the process of learning, not end it.' },
+      { title:'Chapter 7: Measure', text:'The focus of innovation accounting is learning milestones. These are the metrics that matter most. They represent the assumptions that need to be validated before the startup can scale.' },
+      { title:'Chapter 8: Pivot or Persevere', text:'When an entrepreneur builds a product, she faces genuine uncertainty about whether her vision is achievable. She must face the fact that the target customer may not need what she thinks they need.' },
+    ]
+  },
+  { id:5, title:'Dune', author:'Frank Herbert', emoji:'&#127755;', genre:'Sci-Fi', rating:4.9, progress:20, gc:'gc-5', tag:'',
+    chapters:[
+      { title:'Book 1: Dune — Part One', text:'A beginning is the time for taking the most delicate care that the balances are correct. This every sister of the Bene Gesserit knows. In the year 10,191, the known universe is ruled by the Padishah Emperor Shaddam IV, and the most precious substance in the universe is the spice melange.' },
+      { title:'Book 1: Dune — Part Two', text:'The sleeper must awaken. Paul Atreides, heir to Duke Leto, begins to discover the extent of his abilities on the desert world of Arrakis. The Fremen people, the true masters of the deep desert, call him Muad\'Dib.' },
+      { title:'Book 1: Dune — Part Three', text:'I must not fear. Fear is the mind-killer. Fear is the little-death that brings total obliteration. I will face my fear. I will permit it to pass over me and through me. The Bene Gesserit Litany Against Fear becomes Paul\'s mantra as he faces trials beyond imagining.' },
+      { title:'Book 2: Muad\'Dib', text:'Deep in the desert, among the Fremen, Paul Muad\'Dib learns to ride the great sandworms and embrace his destiny as a leader. The spice flows, and visions of the future come unbidden, showing him paths of blood and glory alike.' },
+      { title:'Book 3: The Prophet', text:'The universe is full of urgent noises. The heighliner arrives at Arrakis and the political machinations of the Imperium, the Spacing Guild, the Bene Gesserit Sisterhood, and House Harkonnen collide in a confrontation that will reshape history forever.' },
+      { title:'Appendix: The Ecology of Dune', text:'The ecological transformation of Arrakis was a dream held for centuries by the Fremen. Pardot Kynes, planetologist of the Imperium, saw in the desert not waste, but potential. The deep plant knowledge of the Fremen and the science of terraforming could, over generations, turn Arrakis green.' },
+    ]
+  },
+  { id:6, title:'Thinking, Fast and Slow', author:'Daniel Kahneman', emoji:'&#129488;', genre:'Psychology', rating:4.7, progress:80, gc:'gc-6', tag:'',
+    chapters:[
+      { title:'Part 1: Two Systems', text:'System 1 operates automatically and quickly, with little or no effort and no sense of voluntary control. System 2 allocates attention to the effortful mental activities that demand it, including complex computations. The operations of System 2 are often associated with the subjective experience of agency, choice, and concentration.' },
+      { title:'Part 2: Heuristics and Biases', text:'We are prone to overestimate how much we understand about the world and to underestimate the role of chance in events. Overconfidence is fed by the illusory certainty of hindsight. What happens is more memorable than what doesn\'t happen, creating systematic biases in our judgment.' },
+      { title:'Part 3: Overconfidence', text:'The planning fallacy is only one of the manifestations of a pervasive optimistic bias. Most of us view the world as more benign than it really is, our own attributes as more favorable than they truly are, and the goals we adopt as more achievable than they are likely to be.' },
+      { title:'Part 4: Choices', text:'Prospect theory has become a cornerstone of behavioral economics. The theory describes decisions between probabilistic alternatives that involve risk where the probabilities of outcomes are known. It departs sharply from expected utility theory.' },
+      { title:'Part 5: Two Selves', text:'We tend to think of the future as a continuation of the present — but it is genuinely uncertain. The experiencing self and the remembering self have different interests and perspectives. The remembering self does the accounting, and its judgments determine most of our choices.' },
+    ]
+  },
+  { id:7, title:'Project Hail Mary', author:'Andy Weir', emoji:'&#127775;', genre:'Sci-Fi', rating:5.0, progress:0, gc:'gc-7', tag:'new',
+    chapters:[
+      { title:'Chapter 1: Alone', text:'What\'s two plus two? I know the answer. I know I know the answer. Four! The number four. And with this simple arithmetic, astronaut Ryland Grace begins to piece together who he is, where he is, and why he appears to be the last living human aboard the Hail Mary.' },
+      { title:'Chapter 2: Rocky', text:'There is something aboard the Hail Mary — something that should not be there. But what appears at first to be a threat becomes the most extraordinary first contact in human history. Rocky, an Eridian engineer, is facing the same crisis as humanity, from the other side of the star.' },
+      { title:'Chapter 3: Astrophage', text:'The sun is dimming. A microscopic organism called Astrophage, which feeds on solar energy and reproduces in the photosphere of stars, is spreading across the solar system. Humanity has one last chance: send a crewed ship to Tau Ceti to find out why that star is immune.' },
+      { title:'Chapter 4: The Mission', text:'Ryland Grace, a junior high school science teacher, is chosen for the mission not for his piloting skills, but for his unique insight into Astrophage biology. He is told he will not return. He agrees anyway, though the details of why remain locked away, deep in his amnesiac mind.' },
+      { title:'Chapter 5: Solutions', text:'The partnership between Grace and Rocky produces solutions neither could have found alone. Across vast differences of biology, language, and culture, a true friendship forms — the unlikeliest alliance in the history of two civilizations, and perhaps the only hope for both.' },
+      { title:'Chapter 6: Homeward', text:'The Hail Mary\'s mission comes full circle as Grace faces the ultimate choice: return to a humanity that needs to know what he has learned, or stay with the friend who saved his life. The answer reveals everything about what makes us human — and perhaps what makes all sentient life kin.' },
+    ]
+  },
+  { id:8, title:'The Psychology of Money', author:'Morgan Housel', emoji:'&#128176;', genre:'Finance', rating:4.8, progress:45, gc:'gc-8', tag:'trending',
+    chapters:[
+      { title:'Chapter 1: No One\'s Crazy', text:'Your personal experiences with money make up maybe 0.00000001% of what\'s happened in the world, but maybe 80% of how you think the world works. No wonder people disagree so much about money. Everyone has a unique experience shaped by when they were born, how they were raised, what they witnessed.' },
+      { title:'Chapter 2: Luck and Risk', text:'Luck and risk are siblings. They are both the reality that every outcome in life is guided by forces other than individual effort. They are so similar that you can\'t believe in one without equally respecting the other.' },
+      { title:'Chapter 3: Never Enough', text:'The hardest financial skill is getting the goalpost to stop moving. It\'s one of the most important parts of personal finance, but it receives almost no attention. There is no reason to risk what you have and need for what you don\'t have and don\'t need.' },
+      { title:'Chapter 4: Confounding Compounding', text:'$81.5 billion of Warren Buffett\'s $84.5 billion net worth came after his 65th birthday. Our minds are not built to handle such absurdities. The danger here is that when compounding isn\'t intuitive, we ignore its potential and make actions that erode it.' },
+      { title:'Chapter 5: Getting Wealthy vs. Staying Wealthy', text:'Getting money requires taking risks, being optimistic, and putting yourself out there. But keeping money requires the opposite of taking risk. It requires humility, and fear that what you\'ve made can be taken away from you just as fast.' },
+      { title:'Chapter 6: Tails, You Win', text:'A lot of things in business and investing work this way. Long tails — the farthest ends of a distribution of outcomes — have tremendous influence in finance, where a small number of events can account for the majority of outcomes.' },
+      { title:'Chapter 7: Freedom', text:'The highest form of wealth is the ability to wake up every morning and say, I can do whatever I want today. People want to become wealthier to make them happier. Happiness is a complicated word that represents many things, but we often overlook that control over time is the most coveted luxury.' },
+      { title:'Chapter 8: Man in the Car Paradox', text:'No one is impressed with your possessions as much as you are. When you see someone driving a nice car, you rarely think, wow, the guy driving that car is cool. Instead, you think, wow, if I had that car people would think I\'m cool. Humility, kindness, and empathy will generate more respect than any fast car.' },
+    ]
+  },
+];
+
+
+const GENRES = ['All','Tech','Self-Help','Productivity','Business','Sci-Fi','Psychology','Finance','Tamil'];
+
+const VOICES_STATIC = [
+  { name:'Nova', lang:'English', emoji:'&#127908;' },
+  { name:'Aria', lang:'English', emoji:'&#128105;' },
+  { name:'Tamil Pro', lang:'Tamil', emoji:'&#127470;&#127475;' },
+  { name:'Echo', lang:'English', emoji:'&#127897;' },
+  { name:'Priya', lang:'Tamil', emoji:'&#128105;' },
+  { name:'Orion', lang:'English', emoji:'&#127775;' },
+];
+
+const DEFAULT_READER_TEXT = `The Pragmatic Programmer — Chapter 7: While You Are Coding
+
+The world is full of pragmatic programmers — those who solve real problems with practical solutions rather than purely elegant ones. A pragmatic programmer sees the craft of software development as a series of challenges to be navigated with skill, foresight, and adaptability.
+
+One of the most critical concepts in pragmatic programming is the DRY principle — Don't Repeat Yourself. Every piece of knowledge must have a single, unambiguous, authoritative representation within a system. When you violate DRY, you spawn endless contradictions.
+
+"Don't live with broken windows. Fix bad designs, wrong decisions, and poor code when you see them."
+
+Think about the last time you had to change something only to find that you needed to make the same change in a dozen places. That fragility is the enemy of software quality. Great code has a certain inevitability to it — you read it and think, of course that's how it should be done.
+
+The second foundational concept is the Orthogonality Principle. Two or more things are orthogonal if changes in one do not affect any of the others. In a well-designed system, the database code will be perfectly orthogonal to the user interface. You can change the interface without touching the database logic, and vice versa.
+
+Software entropy — what some call technical debt — is the gradual degradation of a codebase as small shortcuts compound over time. The broken windows theory applies directly here: once a codebase starts to feel neglected, developers are more likely to write careless code themselves. Quality is contagious, and so is its absence.
+
+"You can't write perfect software. Did that hurt? It shouldn't. Accept it as an axiom of life. Embrace it. Celebrate it."
+
+There is no such thing as a final, complete system. Every program is a snapshot in time, a work in progress. The wise developer embraces this reality and designs systems that can evolve gracefully. Flexibility is not weakness — it is wisdom.
+
+Pragmatic programmers are also relentless learners. They treat their knowledge portfolio like a financial one: diversified, regularly reviewed, and continually updated. The technology landscape shifts beneath our feet; those who stop learning find themselves standing on quicksand.
+
+Communication is as vital as code. A brilliant solution unexplained is a solution half-delivered. Learn to write, to speak, to listen. The best programmers are also the best communicators — they bridge the gap between technical complexity and human understanding.
+
+Finally, remember: every decision you make in code is a bet on the future. Bet wisely. Document your reasoning. Leave breadcrumbs for the programmer who follows — who may well be you, six months from now, wondering why you wrote what you wrote.`;
+
+// ============================================================
+//  APP — CENTRAL STATE + MODULE NAMESPACE
+// ============================================================
+const APP = (() => {
+  // ---- PERSISTENT STATE ----
+  const _persist = {
+    get(k, def) { try { const v = localStorage.getItem('rw_' + k); return v !== null ? JSON.parse(v) : def; } catch { return def; } },
+    set(k, v) { try { localStorage.setItem('rw_' + k, JSON.stringify(v)); } catch {} },
+  };
+
+  // ---- CORE STATE ----
+  const state = {
+    currentBook: SAMPLE_BOOKS[0],
+    isPlaying: false,
+    playbackSpeed: _persist.get('speed', 1.0),
+    volume: _persist.get('volume', 80),
+    muted: false,
+    liked: false,
+    currentTime: 0,
+    duration: 0,
+    aiOpen: false,
+    activeSection: 'home',
+    language: _persist.get('lang', 'en'),
+    readerFontSize: _persist.get('fontSize', 17),
+    autoplay: _persist.get('autoplay', false),
+    highlights: _persist.get('highlights', []),
+    userBooks: _persist.get('books', []).map(b => ({ ...b, fullText: undefined })),
+    _bookTexts: {},
+    // Speech state — robust queue system
+    _session: 0,
+    _synth: window.speechSynthesis,
+    _speechVoice: null,
+    _chunks: [],
+    _chunkIdx: 0,
+    _currentUtterance: null,
+    _keepAliveTimer: null,
+    // AI
+    _apiKey: _persist.get('apiKey', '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'),
+    _model: _persist.get('model', 'openai/gpt-4o-mini'),
+    _chatHistory: _persist.get('chatHistory', []),
+    _voiceName: _persist.get('voiceName', ''),
+    _pitch: _persist.get('pitch', 1.0),
+    // Reader
+    _pages: [],
+    _currentPage: 0,
+    _pagesRead: _persist.get('pagesRead', 0),
+    // Stats
+    _listenSeconds: _persist.get('listenSeconds', 0),
+    _listenTimer: null,
+    _streak: 0, // will be computed from readDays on init
+  };
+
+  // ---- HELPERS ----
+  // ---- REAL-TIME STREAK TRACKING ----
+  function _todayKey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function streakMarkToday() {
+    const today = _todayKey();
+    const readDays = _persist.get('readDays', []);
+    if (!readDays.includes(today)) {
+      readDays.push(today);
+      _persist.set('readDays', readDays);
+      // Compute streak: count consecutive days ending today
+      const streak = _computeStreak(readDays);
+      state._streak = streak;
+      _persist.set('streak', streak);
+      ui.updateStats();
+      ui.buildStreakRow();
+    }
+  }
+  function _computeStreak(readDays) {
+    if (!readDays.length) return 0;
+    const daySet = new Set(readDays);
+    let streak = 0;
+    const now = new Date();
+    for (let i = 0; i < 365; i++) {
+      const d = new Date(now);
+      d.setDate(now.getDate() - i);
+      const key = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+      if (daySet.has(key)) streak++;
+      else if (i > 0) break; // allow today to be not yet read (i=0) only if we just started
+    }
+    return streak;
+  }
+
+  function formatTime(s) {
+    s = Math.max(0, Math.floor(s));
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    if (h > 0) return `${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+    return `${m}:${String(sec).padStart(2,'0')}`;
+  }
+  function showToast(msg, icon = '✅') {
+    const c = document.getElementById('toastContainer');
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = `<span style="font-size:16px">${icon}</span>${msg}`;
+    c.appendChild(t);
+    setTimeout(() => { t.classList.add('hide'); setTimeout(() => t.remove(), 400); }, 3200);
+  }
+  function el(id) { return document.getElementById(id); }
+  function setText(id, val) { const e = el(id); if (e) e.textContent = val; }
+  function setHTML(id, val) { const e = el(id); if (e) e.innerHTML = val; }
+
+  // ============================================================
+  //  PLAYER MODULE — Robust Speech Engine
+  // ============================================================
+  const player = {
+    init() {
+      player._buildWaveform();
+      player._updateUI();
+      player._loadVoices();
+      if (window.speechSynthesis) {
+        speechSynthesis.onvoiceschanged = player._loadVoices;
+      }
+      // Keyboard shortcuts
+      document.addEventListener('keydown', e => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.code === 'Space') { e.preventDefault(); player.togglePlay(); }
+        if (e.code === 'ArrowLeft') player.seekBack();
+        if (e.code === 'ArrowRight') player.seekForward();
+      });
+      // Volume persistence
+      const vs = el('volSlider');
+      if (vs) vs.value = state.volume;
+      // Speed
+      setText('speedBtn', state.playbackSpeed + 'x');
+      // Start timer tick
+      setInterval(() => {
+        if (state.isPlaying) {
+          state.currentTime += state.playbackSpeed;
+          state._listenSeconds += 1;
+          if (state._listenSeconds % 30 === 0) {
+            _persist.set('listenSeconds', state._listenSeconds);
+            ui.updateStats();
+          }
+          // Update hero progress live every 5 seconds
+          if (Math.floor(state.currentTime) % 5 === 0) {
+            ui.updateHero();
+            // Save real progress onto current book so continue row is accurate
+            if (state.currentBook && state.duration > 0) {
+              const livePct = Math.min(100, Math.round((state.currentTime / state.duration) * 100));
+              state.currentBook.progress = livePct;
+              state.currentBook._savedTime = state.currentTime;
+              // Refresh continue row every 10s
+              if (Math.floor(state.currentTime) % 10 === 0) {
+                ui.buildContinueRow();
+              }
+            }
+          }
+          player._syncProgress();
+          // Mark today as read for streak
+          streakMarkToday();
+        }
+      }, 1000);
+    },
+
+    _loadVoices() {
+      const voices = speechSynthesis.getVoices();
+      if (!voices.length) return;
+      // Restore previously saved voice by name
+      if (state._voiceName) {
+        const saved = voices.find(v => v.name === state._voiceName);
+        if (saved) state._speechVoice = saved;
+      }
+      if (!state._speechVoice) {
+        state._speechVoice = voices.find(v => v.lang.startsWith('en')) || voices[0];
+      }
+      // Build upload page voice selector
+      const c = el('voiceSelector');
+      if (c) {
+        c.innerHTML = '';
+        const list = voices.slice(0, 12);
+        list.forEach((v, i) => {
+          const name = v.name || 'Voice';
+          const lang = v.lang || 'en';
+          const isTamil = lang && (lang.includes('ta') || name.toLowerCase().includes('tamil'));
+          const emoji = isTamil ? '&#127470;&#127475;' : (i % 3 === 0 ? '&#127908;' : i % 3 === 1 ? '&#128105;' : '&#127775;');
+          const card = document.createElement('div');
+          card.className = 'voice-card' + (v.name === state._speechVoice?.name ? ' active' : '');
+          card.innerHTML = `<div class="voice-avatar">${emoji}</div><div class="voice-name">${name.split(' ')[0]}</div><div class="voice-lang">${lang}</div>`;
+          card.onclick = () => {
+            state._speechVoice = voices[i];
+            state._voiceName = voices[i].name;
+            _persist.set('voiceName', state._voiceName);
+            document.querySelectorAll('.voice-card').forEach(c2 => c2.classList.remove('active'));
+            card.classList.add('active');
+            showToast('Voice: ' + name.split(' ')[0], emoji);
+            settings._buildSettingsVoiceGrid(voices);
+            if (state.isPlaying) { player._stopSpeech(); player._startSpeechFromChunk(state._session); }
+          };
+          c.appendChild(card);
+        });
+      }
+      // Build settings voice grid
+      settings._buildSettingsVoiceGrid(voices);
+    },
+
+    _buildWaveform() {
+      const c = el('waveform');
+      if (!c) return;
+      c.innerHTML = '';
+      const heights = [20,40,60,35,70,50,80,45,55,30,65,50,75,40,60,35,50,60,45,30];
+      heights.forEach((h, i) => {
+        const bar = document.createElement('div');
+        bar.className = 'wave-bar';
+        bar.style.height = h + '%';
+        bar.style.animationDelay = (i * 0.08) + 's';
+        bar.style.animationDuration = (0.8 + (i % 5) * 0.15) + 's';
+        c.appendChild(bar);
+      });
+    },
+
+    _updateWaveformProgress() {
+      const bars = document.querySelectorAll('.wave-bar');
+      const pct = state.duration > 0 ? state.currentTime / state.duration : 0;
+      const playedCount = Math.round(pct * bars.length);
+      bars.forEach((b, i) => {
+        b.classList.toggle('played', i < playedCount);
+        b.classList.toggle('playing-anim', state.isPlaying);
+      });
+    },
+
+    _syncProgress() {
+      const pct = state.duration > 0 ? (state.currentTime / state.duration) : 0;
+      const clampedPct = Math.min(1, Math.max(0, pct));
+      const sl = el('seekSlider');
+      if (sl) sl.value = Math.round(clampedPct * 1000);
+      const sf = el('seekFill');
+      if (sf) sf.style.width = (clampedPct * 100) + '%';
+      const st = el('seekThumb');
+      if (st) st.style.left = (clampedPct * 100) + '%';
+      setText('currentTime', formatTime(state.currentTime));
+      setText('totalTime', formatTime(state.duration));
+      player._updateWaveformProgress();
+    },
+
+    _updateUI() {
+      const b = state.currentBook;
+      if (!b) return;
+      setText('playerTitle', b.title);
+      setText('playerAuthor', b.author);
+      const pc = el('playerCover');
+      if (pc) { pc.className = 'player-cover ' + (b.gc || 'gc-1'); pc.innerHTML = b.emoji || '&#128218;'; }
+      const playBtn = el('playBtn');
+      if (playBtn) playBtn.innerHTML = state.isPlaying ? '&#9646;&#9646;' : '&#9654;';
+      document.querySelectorAll('.wave-bar').forEach(bar => bar.classList.toggle('playing-anim', state.isPlaying));
+      const coverEl = el('playerCover');
+      if (coverEl) coverEl.classList.toggle('playing', state.isPlaying);
+    },
+
+    // ---- ROBUST SPEECH ENGINE ----
+
+    // Sentence-based chunking — far more natural than word slicing
+    _buildChunks(text) {
+      const clean = text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      // Split on sentence boundaries
+      const sentenceRe = /[^.!?…]+(?:[.!?…]+["'\u201D\u2019]?|\s*$)/g;
+      const rawSentences = clean.match(sentenceRe) || [clean];
+      const chunks = [];
+      let current = '';
+      const MAX_CHARS = 200; // stay well within Chrome's ~32k char limit per utterance
+
+      for (const sentence of rawSentences) {
+        const s = sentence.trim();
+        if (!s) continue;
+        if ((current + ' ' + s).trim().length <= MAX_CHARS) {
+          current = (current + ' ' + s).trim();
+        } else {
+          if (current) chunks.push(current);
+          // If a single sentence is very long, split at commas/semicolons
+          if (s.length > MAX_CHARS) {
+            const subParts = s.split(/(?<=[,;:])\s+/);
+            let sub = '';
+            for (const part of subParts) {
+              if ((sub + ' ' + part).trim().length <= MAX_CHARS) {
+                sub = (sub + ' ' + part).trim();
+              } else {
+                if (sub) chunks.push(sub);
+                sub = part;
+              }
+            }
+            current = sub;
+          } else {
+            current = s;
+          }
+        }
+      }
+      if (current) chunks.push(current);
+      return chunks.filter(c => c.trim().length > 0);
+    },
+
+    _stopSpeech() {
+      state._currentUtterance = null;
+      if (state._keepAliveTimer) {
+        clearInterval(state._keepAliveTimer);
+        state._keepAliveTimer = null;
+      }
+      try { state._synth.cancel(); } catch(e) {}
+    },
+
+    // keepAlive — prevent Chrome/iOS from silently killing speech after ~2 min
+    _startKeepAlive() {
+      if (state._keepAliveTimer) clearInterval(state._keepAliveTimer);
+      state._keepAliveTimer = setInterval(() => {
+        if (!state.isPlaying) {
+          clearInterval(state._keepAliveTimer);
+          state._keepAliveTimer = null;
+          return;
+        }
+        // Chrome bug: speechSynthesis.speaking may become false mid-utterance
+        // Pausing and resuming resets the internal timer
+        if (state._synth.speaking) {
+          try {
+            state._synth.pause();
+            setTimeout(() => {
+              if (state.isPlaying && state._synth.paused) {
+                state._synth.resume();
+              }
+            }, 50);
+          } catch(e) {}
+        }
+      }, 10000); // every 10 seconds
+    },
+
+    _startSpeechFromChunk(session) {
+      if (session !== state._session || !state.isPlaying) return;
+      if (state._chunkIdx >= state._chunks.length) {
+        state.isPlaying = false;
+        player._stopSpeech();
+        player._updateUI();
+        showToast('Finished! ✅', '&#9989;');
+        if (state.autoplay) setTimeout(() => player.nextBook(), 1200);
+        return;
+      }
+      const chunk = state._chunks[state._chunkIdx++];
+      // Update progress estimate
+      const pct = state._chunks.length > 0 ? (state._chunkIdx / state._chunks.length) : 0;
+      state.currentTime = Math.round(pct * state.duration);
+      player._syncProgress();
+
+      const u = new SpeechSynthesisUtterance(chunk);
+      state._currentUtterance = u;
+      u.voice = state._speechVoice || null;
+      u.rate = Math.max(0.1, Math.min(10, state.playbackSpeed));
+      u.volume = state.muted ? 0 : Math.max(0, Math.min(1, state.volume / 100));
+      u.pitch = state._pitch || 1;
+
+      u.onstart = () => {
+        if (session !== state._session) { try { state._synth.cancel(); } catch(e) {} }
+      };
+
+      u.onend = () => {
+        if (session !== state._session || !state.isPlaying) return;
+        // Small delay prevents rapid-fire queuing that causes Chrome to choke
+        setTimeout(() => player._startSpeechFromChunk(session), 30);
+      };
+
+      u.onerror = (e) => {
+        if (session !== state._session || !state.isPlaying) return;
+        // 'interrupted' and 'canceled' are expected on seek/stop — ignore
+        if (e.error === 'interrupted' || e.error === 'canceled') return;
+        console.warn('SpeechSynthesis error:', e.error, '— recovering...');
+        // Auto-recovery: brief delay then continue
+        setTimeout(() => {
+          if (session === state._session && state.isPlaying) {
+            try { state._synth.cancel(); } catch(err) {}
+            setTimeout(() => player._startSpeechFromChunk(session), 200);
+          }
+        }, 300);
+      };
+
+      try {
+        state._synth.speak(u);
+      } catch(e) {
+        console.warn('speak() threw, retrying:', e);
+        setTimeout(() => {
+          if (session === state._session && state.isPlaying) {
+            player._startSpeechFromChunk(session);
+          }
+        }, 500);
+      }
+    },
+
+    togglePlay() {
+      if (state.isPlaying) {
+        // PAUSE
+        state.isPlaying = false;
+        state._session++;
+        player._stopSpeech();
+        player._updateUI();
+        showToast('Paused', '&#9208;');
+        player._syncProgress();
+        return;
+      }
+
+      // PLAY
+      state.isPlaying = true;
+      player._stopSpeech();
+      state._session++;
+      const session = state._session;
+
+      const b = state.currentBook;
+      const rawText = (b && state._bookTexts[b.id]) ? state._bookTexts[b.id]
+        : (b && b.chapters ? b.chapters.map(ch => ch.title + '\n\n' + ch.text).join('\n\n') : null)
+        || (b ? `Now playing ${b.title} by ${b.author}. ${DEFAULT_READER_TEXT}` : DEFAULT_READER_TEXT);
+
+      if (!state.duration || state.duration < 10) {
+        const wordCount = rawText.split(/\s+/).length;
+        state.duration = Math.round((wordCount / 140) * 60);
+      }
+
+      if (state._chunks.length === 0) {
+        state._chunks = player._buildChunks(rawText);
+        const pct = state.duration > 0 ? state.currentTime / state.duration : 0;
+        state._chunkIdx = Math.max(0, Math.floor(pct * state._chunks.length));
+      }
+
+      player._updateUI();
+      player._syncProgress();
+      player._startKeepAlive();
+      player._startSpeechFromChunk(session);
+      showToast('Playing: ' + (b ? b.title : 'Book'), '&#127911;');
+    },
+
+    seekTo(ratio) {
+      ratio = Math.max(0, Math.min(1, ratio));
+      state.currentTime = ratio * state.duration;
+      if (state._chunks.length > 0) {
+        state._chunkIdx = Math.floor(ratio * state._chunks.length);
+      }
+      player._syncProgress();
+      if (state.isPlaying) {
+        player._stopSpeech();
+        state._session++;
+        const session = state._session;
+        player._startSpeechFromChunk(session);
+      }
+    },
+
+    seekBack() {
+      const newTime = Math.max(0, state.currentTime - 10);
+      player.seekTo(state.duration > 0 ? newTime / state.duration : 0);
+    },
+
+    seekForward() {
+      const newTime = Math.min(state.duration, state.currentTime + 10);
+      player.seekTo(state.duration > 0 ? newTime / state.duration : 0);
+    },
+
+    setVolume(val) {
+      state.volume = parseInt(val);
+      state.muted = false;
+      el('volIcon').innerHTML = state.volume === 0 ? '&#128263;' : state.volume < 50 ? '&#128265;' : '&#128266;';
+      _persist.set('volume', state.volume);
+      const vr = el('volRange'); if (vr) vr.value = state.volume;
+      setText('volLabel', state.volume);
+      // Update live utterance volume
+      if (state._currentUtterance) {
+        state._currentUtterance.volume = state.muted ? 0 : state.volume / 100;
+      }
+    },
+
+    toggleMute() {
+      state.muted = !state.muted;
+      el('volIcon').innerHTML = state.muted ? '&#128263;' : '&#128266;';
+    },
+
+    cycleSpeed() {
+      const speeds = [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0];
+      let i = speeds.indexOf(state.playbackSpeed);
+      state.playbackSpeed = speeds[(i + 1) % speeds.length];
+      setText('speedBtn', state.playbackSpeed + 'x');
+      _persist.set('speed', state.playbackSpeed);
+      showToast('Speed: ' + state.playbackSpeed + 'x', '&#9889;');
+      const sr = el('speedRange'); if (sr) sr.value = state.playbackSpeed;
+      setText('speedLabel', state.playbackSpeed);
+      // If playing, restart chunk with new rate
+      if (state.isPlaying) {
+        player._stopSpeech();
+        state._session++;
+        const session = state._session;
+        setTimeout(() => player._startSpeechFromChunk(session), 100);
+      }
+    },
+
+    toggleLike() {
+      state.liked = !state.liked;
+      const btn = el('likeBtn');
+      btn.innerHTML = state.liked ? '&#9829;' : '&#9825;';
+      btn.classList.toggle('liked', state.liked);
+      showToast(state.liked ? 'Added to favorites!' : 'Removed from favorites', state.liked ? '&#9829;' : '&#9825;');
+    },
+
+    selectBook(id) {
+      const book = [...SAMPLE_BOOKS, ...state.userBooks].find(b => b.id === id);
+      if (!book) return;
+
+      // Stop any current speech
+      state.isPlaying = false;
+      state._session++;
+      player._stopSpeech();
+      state._chunks = [];
+      state._chunkIdx = 0;
+
+      state.currentBook = book;
+      state.currentTime = book._savedTime || 0;
+      // Compute real duration from text/chapters if not set
+      if (!book._duration) {
+        const textForDuration = state._bookTexts[book.id]
+          || (book.chapters ? book.chapters.map(ch => ch.title + '\n\n' + ch.text).join('\n\n') : DEFAULT_READER_TEXT);
+        const wordCount = textForDuration.split(/\s+/).length;
+        book._duration = Math.round((wordCount / 140) * 60);
+      }
+      state.duration = book._duration;
+      player._updateUI();
+      player._syncProgress();
+      ui.updateHero();
+      setText('readerTitleDisplay', book.title);
+
+      // Load reader text
+      const textToLoad = state._bookTexts[book.id]
+        || (book.chapters ? book.chapters.map(ch => ch.title + '\n\n' + ch.text).join('\n\n') : null)
+        || DEFAULT_READER_TEXT;
+      reader.loadText(textToLoad, book.title);
+
+      // Build chapter list in reader
+      ui.buildChapterList(book);
+
+      showToast('Selected: ' + book.title, book.emoji || '&#128218;');
+      ui.buildContinueRow();
+
+      // Start playing
+      state.isPlaying = true;
+      player.togglePlay();
+    },
+
+    prevBook() {
+      const all = [...SAMPLE_BOOKS, ...state.userBooks];
+      const idx = all.findIndex(b => b.id === state.currentBook?.id);
+      player.selectBook(all[(idx - 1 + all.length) % all.length].id);
+    },
+
+    nextBook() {
+      const all = [...SAMPLE_BOOKS, ...state.userBooks];
+      const idx = all.findIndex(b => b.id === state.currentBook?.id);
+      player.selectBook(all[(idx + 1) % all.length].id);
+    },
+  };
+
+  // ============================================================
+  //  READER MODULE — Real Paginated Engine
+  // ============================================================
+  const reader = {
+    _rawText: '',
+    _pages: [],
+    _currentPage: 0,
+    _title: '',
+    _avgCharsPerPage: 0,
+
+    init() {
+      reader.loadText(DEFAULT_READER_TEXT, 'The Pragmatic Programmer');
+      document.addEventListener('keydown', e => {
+        if (state.activeSection !== 'reader') return;
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.code === 'ArrowRight') reader.nextPage();
+        if (e.code === 'ArrowLeft') reader.prevPage();
+      });
+      let touchStartX = 0;
+      const rc = el('readerPageContent');
+      if (rc) {
+        rc.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+        rc.addEventListener('touchend', e => {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 60) { dx < 0 ? reader.nextPage() : reader.prevPage(); }
+        }, { passive: true });
+      }
+    },
+
+    loadText(text, title) {
+      reader._rawText = text || '';
+      reader._title = title || '';
+      reader._paginate();
+      reader._currentPage = _persist.get('readerPage_' + (state.currentBook?.id || 0), 0);
+      if (reader._currentPage >= reader._pages.length) reader._currentPage = 0;
+      reader._render();
+      setText('readerTitleDisplay', title);
+    },
+
+    _paginate() {
+      const container = el('readerPageContent');
+      if (!container) return;
+      const availH = container.clientHeight || 600;
+      const fontSize = state.readerFontSize;
+      const containerW = container.clientWidth || 600;
+      const lineW = containerW - 104; // account for padding
+      const charsPerLine = Math.floor(lineW / (fontSize * 0.54));
+      const usableH = availH - 48; // leave breathing room
+      const linesPerPage = Math.max(10, Math.floor(usableH / (fontSize * 1.9)));
+      const charsPerPage = charsPerLine * linesPerPage;
+      reader._avgCharsPerPage = charsPerPage;
+      const paragraphs = reader._rawText.split(/\n\n+/).map(p => p.trim()).filter(Boolean);
+      const pages = [];
+      let page = '';
+      for (const para of paragraphs) {
+        const candidate = page ? page + '\n\n' + para : para;
+        if (candidate.length <= charsPerPage || !page) {
+          page = candidate;
+        } else {
+          if (page.length > 0) pages.push(page);
+          if (para.length > charsPerPage) {
+            const sentences = para.match(/[^.!?]+[.!?]*/g) || [para];
+            let subPage = '';
+            for (const s of sentences) {
+              if ((subPage + s).length > charsPerPage && subPage) {
+                pages.push(subPage.trim());
+                subPage = s;
+              } else {
+                subPage += s;
+              }
+            }
+            page = subPage.trim();
+          } else {
+            page = para;
+          }
+        }
+      }
+      if (page) pages.push(page);
+      reader._pages = pages.length > 0 ? pages : [reader._rawText || 'No content.'];
+    },
+
+    _formatPageText(text) {
+      return text.split(/\n+/).map(line => {
+        line = line.trim();
+        if (!line) return '';
+        if (line.match(/^(Chapter|Part|Section|Book)\s+/i) || (line.length < 60 && line === line.toUpperCase() && line.length > 3)) {
+          return `<h2>${line}</h2>`;
+        }
+        if (line.startsWith('#')) {
+          const level = line.match(/^#+/)[0].length;
+          const t = line.replace(/^#+\s*/, '');
+          return `<h${Math.min(level, 3)}>${t}</h${Math.min(level, 3)}>`;
+        }
+        if (line.startsWith('"') || line.startsWith('\u201C')) {
+          return `<blockquote>${line}</blockquote>`;
+        }
+        return `<p>${line}</p>`;
+      }).join('');
+    },
+
+    _render(direction = 0) {
+      const c = el('readerPageContent');
+      if (!c || reader._pages.length === 0) return;
+      const pageText = reader._pages[reader._currentPage] || '';
+      if (direction !== 0) {
+        c.classList.add(direction > 0 ? 'page-exit' : 'page-exit-rev');
+        setTimeout(() => {
+          c.classList.remove('page-exit', 'page-exit-rev');
+          c.innerHTML = reader._formatPageText(pageText);
+          c.classList.add(direction > 0 ? 'page-enter' : 'page-enter-rev');
+          setTimeout(() => c.classList.remove('page-enter', 'page-enter-rev'), 300);
+          reader._updatePageUI();
+        }, 220);
+      } else {
+        c.innerHTML = reader._formatPageText(pageText);
+        reader._updatePageUI();
+      }
+    },
+
+    _updatePageUI() {
+      const cur = reader._currentPage + 1;
+      const total = reader._pages.length;
+      const pct = total > 1 ? Math.round(((cur) / total) * 100) : 0;
+      setText('pageNum', `Page ${cur} of ${total}`);
+      const pf = el('pageProgressFill');
+      if (pf) pf.style.width = pct + '%';
+      const wordsRemaining = reader._pages.slice(reader._currentPage).join(' ').split(/\s+/).length;
+      const minsLeft = Math.ceil(wordsRemaining / 250);
+      setText('readingTimeEst', minsLeft > 1 ? `~${minsLeft} min left` : 'Almost done!');
+      const prev = el('prevPageBtn');
+      const next = el('nextPageBtn');
+      if (prev) prev.disabled = reader._currentPage === 0;
+      if (next) next.disabled = reader._currentPage >= reader._pages.length - 1;
+      _persist.set('readerPage_' + (state.currentBook?.id || 0), reader._currentPage);
+      state._pagesRead = Math.max(state._pagesRead, reader._currentPage + 1);
+      _persist.set('pagesRead', state._pagesRead);
+    },
+
+    nextPage() {
+      if (reader._currentPage < reader._pages.length - 1) {
+        reader._currentPage++;
+        reader._render(1);
+      }
+    },
+
+    prevPage() {
+      if (reader._currentPage > 0) {
+        reader._currentPage--;
+        reader._render(-1);
+      }
+    },
+
+    incFont() {
+      state.readerFontSize = Math.min(26, state.readerFontSize + 1);
+      document.documentElement.style.setProperty('--reader-font', state.readerFontSize + 'px');
+      _persist.set('fontSize', state.readerFontSize);
+      setText('fontSizeLabel', state.readerFontSize);
+      const fr = el('fontSizeRange'); if (fr) fr.value = state.readerFontSize;
+      reader._paginate(); reader._render();
+    },
+
+    decFont() {
+      state.readerFontSize = Math.max(13, state.readerFontSize - 1);
+      document.documentElement.style.setProperty('--reader-font', state.readerFontSize + 'px');
+      _persist.set('fontSize', state.readerFontSize);
+      setText('fontSizeLabel', state.readerFontSize);
+      const fr = el('fontSizeRange'); if (fr) fr.value = state.readerFontSize;
+      reader._paginate(); reader._render();
+    },
+
+    highlightSelection() {
+      const sel = window.getSelection();
+      if (sel && sel.toString().trim().length > 3) {
+        const text = sel.toString().trim();
+        state.highlights.push({ text, book: state.currentBook?.title || 'Unknown', date: new Date().toLocaleDateString() });
+        _persist.set('highlights', state.highlights);
+        ui.buildHighlights();
+        ui.updateStats();
+        showToast('Highlight saved!', '&#10024;');
+        sel.removeAllRanges();
+      } else {
+        showToast('Select some text first', '&#9888;&#65039;');
+      }
+    },
+  };
+
+  // ============================================================
+  //  AI MODULE
+  // ============================================================
+  const ai = {
+    setModel(val) {
+      state._model = val;
+      _persist.set('model', val);
+      const ms = el('modelSelectSetting'); if (ms) ms.value = val;
+    },
+
+    async sendMessage(text) {
+      const input = el('aiInput');
+      const userText = text || (input ? input.value.trim() : '');
+      if (!userText) return;
+      if (input) input.value = '';
+
+      if (!state.aiOpen) toggleAI();
+
+      ai._appendMsg(userText, 'user');
+      state._chatHistory.push({ role: 'user', content: userText });
+
+      const msgs = el('aiMessages');
+      const typing = document.createElement('div');
+      typing.className = 'ai-msg ai-msg-ai';
+      typing.id = '_aiTyping';
+      typing.innerHTML = `<div class="ai-msg-avatar">&#129302;</div><div class="ai-bubble"><span class="ai-typing-dot"></span><span class="ai-typing-dot"></span><span class="ai-typing-dot"></span></div>`;
+      msgs.appendChild(typing);
+      msgs.scrollTop = msgs.scrollHeight;
+
+      const btn = el('aiSendBtn');
+      if (btn) btn.disabled = true;
+
+      const contextBook = state.currentBook ? `Current book: "${state.currentBook.title}" by ${state.currentBook.author}.` : '';
+      const systemPrompt = `You are ReadWise AI, a premium intelligent reading assistant. ${contextBook} You help readers with book summaries, recommendations, flashcards, translations, and reading insights. You support English and Tamil. Be concise but thoughtful. Format responses with markdown when useful.`;
+
+      let reply = '';
+      try {
+        const apiKey = state._apiKey;
+        if (!apiKey || apiKey.length < 10) throw new Error('No API key. Add one in Settings.');
+        const messages = [
+          { role: 'system', content: systemPrompt },
+          ...state._chatHistory.slice(-10),
+        ];
+        const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + apiKey,
+            'HTTP-Referer': location.href,
+            'X-Title': 'ReadWise AI',
+          },
+          body: JSON.stringify({
+            model: state._model,
+            messages,
+            max_tokens: 600,
+            temperature: 0.75,
+          }),
+        });
+        const data = await resp.json();
+        if (data.error) throw new Error(data.error.message || 'API error');
+        reply = data.choices?.[0]?.message?.content || 'No response received.';
+      } catch (err) {
+        reply = ai._localFallback(userText);
+        if (err.message && err.message.includes('API key')) {
+          reply = '⚠️ ' + err.message + '\n\nFor now, here\'s a local response:\n\n' + reply;
+        }
+      }
+
+      const t = el('_aiTyping'); if (t) t.remove();
+      if (btn) btn.disabled = false;
+      state._chatHistory.push({ role: 'assistant', content: reply });
+      _persist.set('chatHistory', state._chatHistory.slice(-20));
+      ai._appendMsg(reply, 'ai');
+    },
+
+    _appendMsg(text, role) {
+      const msgs = el('aiMessages');
+      const div = document.createElement('div');
+      div.className = `ai-msg ai-msg-${role}`;
+      const formatted = text
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\n/g, '<br>');
+      div.innerHTML = `<div class="ai-msg-avatar">${role === 'ai' ? '&#129302;' : '&#128100;'}</div><div class="ai-bubble">${formatted}</div>`;
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+    },
+
+    _localFallback(text) {
+      const lower = text.toLowerCase();
+      if (lower.includes('summar')) return `📚 **Summary of ${state.currentBook?.title || 'the current book'}**\n\nThis book explores transformative ideas that challenge conventional thinking. Key takeaways:\n\n• First core principle: establishing fundamentals\n• Second principle: applying knowledge practically\n• Third principle: building long-term habits\n\nYou're making great progress! Keep reading to unlock deeper insights.`;
+      if (lower.includes('recommend')) return `✨ **Personalized Recommendations**\n\nBased on your reading history:\n\n1. **The Power of Habit** — Perfect follow-up to Atomic Habits\n2. **Deep Work** — Matches your productivity interest\n3. **Range** by David Epstein — Broadens your perspective\n\nShall I add any to your library?`;
+      if (lower.includes('flashcard')) return `🎴 **Flashcards**\n\nQ1: What is the DRY principle?\nA1: Don't Repeat Yourself — each piece of knowledge should have one representation.\n\nQ2: What is software entropy?\nA2: The gradual degradation of code quality through accumulated small shortcuts.\n\nQ3: What does orthogonality mean in software?\nA3: Changes in one component don't affect others.`;
+      if (lower.includes('tamil') || lower.includes('தமிழ்')) return `வணக்கம்! 🇮🇳\n\nஉங்கள் தற்போதைய புத்தகம் பற்றி:\n\n**${state.currentBook?.title || 'இந்த புத்தகம்'}** ஒரு சிறந்த படைப்பு. இதன் முக்கிய கருத்துக்கள் உங்கள் அன்றாட வாழ்க்கையில் பயன்படும்.\n\nமேலும் Tamil புத்தகங்கள் வேண்டுமா?`;
+      return `🌟 Great question! Based on your reading pattern with **${state.currentBook?.title || 'your current book'}**, I notice you enjoy deep, practical content.\n\nYou're building excellent reading habits. Keep your current streak going — consistent reading compounds just like compound interest!\n\nWhat specific aspect would you like to explore deeper?`;
+    },
+  };
+
+  // ============================================================
+  //  UI MODULE
+  // ============================================================
+  const ui = {
+    buildAll() {
+      ui.buildStreakRow();
+      ui.buildContinueRow();
+      ui.buildBookGrid('trendingGrid', 8);
+      ui.buildBookGrid('trendingFullGrid', 16);
+      ui.buildLibraryGrid();
+      ui.buildAIPicksGrid();
+      ui.buildAudiobookGrid();
+      ui.buildGenrePills('genreRow', 'trendingGrid');
+      ui.buildGenrePills('trendFilter', 'trendingFullGrid');
+      ui.buildGenrePills('libFilter', 'libraryGrid');
+      ui.buildHighlights();
+      ui.buildActivityChart();
+      ui.buildUploadedGrid();
+      ui.updateStats();
+      ui.updateHero();
+      ui.buildChapterList(state.currentBook);
+    },
+
+    buildStreakRow() {
+      const c = el('streakRow');
+      if (!c) return;
+      const days = ['M','T','W','T','F','S','S'];
+      const today = new Date();
+      const todayIdx = (today.getDay() + 6) % 7; // Monday=0
+      const readDays = new Set(_persist.get('readDays', []));
+      c.innerHTML = '';
+      // Show last 3 weeks (21 days)
+      for (let offset = 20; offset >= 0; offset--) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - offset);
+        const key = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+        const dayName = days[(d.getDay() + 6) % 7];
+        const div = document.createElement('div');
+        div.className = 'streak-day';
+        div.textContent = dayName;
+        div.title = key;
+        if (offset === 0) div.classList.add('today');
+        if (readDays.has(key)) {
+          if (offset !== 0) div.classList.add('done');
+          else div.classList.add('done'); // today also gets done if read
+        }
+        c.appendChild(div);
+      }
+    },
+
+    buildContinueRow() {
+      const c = el('continueRow');
+      if (!c) return;
+      // For the current book, use live progress; for others use saved progress
+      const allBooks = [...SAMPLE_BOOKS, ...state.userBooks];
+      // Update current book's live progress into a working copy
+      const books = allBooks.map(b => {
+        if (state.currentBook && b.id === state.currentBook.id && state.duration > 0) {
+          const livePct = Math.min(100, Math.round((state.currentTime / state.duration) * 100));
+          return { ...b, progress: livePct, _liveDuration: state.duration, _liveTime: state.currentTime };
+        }
+        return b;
+      }).filter(b => b.progress > 0);
+
+      if (!books.length) {
+        c.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">📖</div><div class="empty-state-text">Start reading to see your progress here</div></div>';
+        return;
+      }
+
+      c.innerHTML = books.slice(0, 4).map(b => {
+        // Compute real time remaining
+        let timeLeft = '';
+        if (b._liveDuration && b._liveTime !== undefined) {
+          const secsLeft = Math.max(0, b._liveDuration - b._liveTime);
+          const minsLeft = Math.ceil(secsLeft / 60);
+          timeLeft = minsLeft >= 60
+            ? `${Math.floor(minsLeft/60)}h ${minsLeft%60 > 0 ? minsLeft%60 + 'm' : ''} left`
+            : `${minsLeft} min left`;
+        } else if (b._duration) {
+          const secsLeft = Math.max(0, b._duration * (1 - b.progress / 100));
+          const minsLeft = Math.ceil(secsLeft / 60);
+          timeLeft = minsLeft >= 60
+            ? `${Math.floor(minsLeft/60)}h ${minsLeft%60 > 0 ? minsLeft%60 + 'm' : ''} left`
+            : `${minsLeft} min left`;
+        } else if (b.chapters) {
+          const wordCount = b.chapters.reduce((a, ch) => a + ch.text.split(/\s+/).length, 0);
+          const totalSecs = Math.round((wordCount / 140) * 60);
+          const secsLeft = Math.max(0, totalSecs * (1 - b.progress / 100));
+          const minsLeft = Math.ceil(secsLeft / 60);
+          timeLeft = minsLeft >= 60
+            ? `${Math.floor(minsLeft/60)}h ${minsLeft%60 > 0 ? minsLeft%60 + 'm' : ''} left`
+            : `${minsLeft} min left`;
+        } else {
+          timeLeft = `~${Math.max(1, Math.round((100 - b.progress) / 8))}h left`;
+        }
+
+        // Chapter info
+        let chapterLabel = '';
+        if (b.chapters && b.chapters.length > 0) {
+          const ch = Math.max(1, Math.min(b.chapters.length, Math.ceil((b.progress / 100) * b.chapters.length)));
+          chapterLabel = `Ch ${ch} of ${b.chapters.length} &bull; `;
+        }
+
+        return `
+        <div class="continue-card" onclick="APP.player.selectBook(${b.id})">
+          <div class="continue-cover ${b.gc}">${b.emoji}</div>
+          <div class="continue-info">
+            <div class="continue-title">${b.title}</div>
+            <div class="continue-author">${b.author}</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${b.progress}%"></div></div>
+            <div class="continue-time">${chapterLabel}${b.progress}% &bull; ${timeLeft}</div>
+          </div>
+          <button class="continue-play" onclick="event.stopPropagation();APP.player.selectBook(${b.id})">&#9654;</button>
+        </div>`;
+      }).join('');
+    },
+
+    buildBookGrid(id, count) {
+      const c = el(id);
+      if (!c) return;
+      const books = [...SAMPLE_BOOKS, ...state.userBooks];
+      c.innerHTML = books.slice(0, count).map(ui.bookCardHTML).join('');
+    },
+
+    buildLibraryGrid(filterGenre = 'All') {
+      const c = el('libraryGrid');
+      if (!c) return;
+      const all = [...SAMPLE_BOOKS, ...state.userBooks];
+      const filtered = filterGenre === 'All' ? all : all.filter(b => b.genre === filterGenre);
+      if (!filtered.length) {
+        el('libEmpty') && (el('libEmpty').style.display = 'block');
+        c.innerHTML = '';
+      } else {
+        el('libEmpty') && (el('libEmpty').style.display = 'none');
+        c.innerHTML = filtered.map(ui.bookCardHTML).join('');
+      }
+      setText('libCount', all.length);
+      setText('libSubtitle', `${all.length} books in your collection`);
+    },
+
+    buildAIPicksGrid() {
+      const c = el('aiPicksGrid');
+      if (!c) return;
+      const picks = [...SAMPLE_BOOKS].sort(() => Math.random() - 0.5).slice(0, 6);
+      c.innerHTML = picks.map(ui.bookCardHTML).join('');
+    },
+
+    buildAudiobookGrid() {
+      const c = el('audiobookGrid');
+      if (!c) return;
+      c.innerHTML = [...SAMPLE_BOOKS, ...state.userBooks].map(ui.bookCardHTML).join('');
+    },
+
+    buildUploadedGrid() {
+      const c = el('uploadedGrid');
+      if (!c) return;
+      if (!state.userBooks.length) {
+        c.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">&#128228;</div><div class="empty-state-text">No books uploaded yet</div></div>';
+        return;
+      }
+      c.innerHTML = state.userBooks.map(ui.bookCardHTML).join('');
+    },
+
+    bookCardHTML(b) {
+      // Calculate real duration label from word count or stored duration
+      let durationLabel = '';
+      if (b._duration) {
+        const totalMins = Math.round(b._duration / 60);
+        if (totalMins >= 60) {
+          const h = Math.floor(totalMins / 60), m = totalMins % 60;
+          durationLabel = `${h}h${m > 0 ? ' ' + m + 'm' : ''}`;
+        } else {
+          durationLabel = `${totalMins} min`;
+        }
+      } else if (b.chapters) {
+        const wordCount = b.chapters.reduce((acc, ch) => acc + ch.text.split(/\s+/).length, 0);
+        const secs = Math.round((wordCount / 140) * 60);
+        const totalMins = Math.round(secs / 60);
+        if (totalMins >= 60) {
+          const h = Math.floor(totalMins / 60), m = totalMins % 60;
+          durationLabel = `${h}h${m > 0 ? ' ' + m + 'm' : ''}`;
+        } else {
+          durationLabel = `${totalMins} min`;
+        }
+      }
+      return `<div class="book-card" onclick="APP.player.selectBook(${b.id})">
+        <div class="book-cover-wrap">
+          <div class="book-cover ${b.gc || 'gc-1'}">${b.emoji || '&#128218;'}</div>
+          ${b.tag ? `<span class="book-tag book-tag-${b.tag}">${b.tag}</span>` : ''}
+          <div class="book-overlay"><div class="play-btn-overlay" onclick="event.stopPropagation();APP.player.selectBook(${b.id})">&#9654;</div></div>
+        </div>
+        <div class="book-info">
+          <div class="book-title">${b.title}</div>
+          <div class="book-author">${b.author}</div>
+          ${durationLabel ? `<div class="book-duration">&#127911; ${durationLabel}</div>` : ''}
+          ${b.progress > 0 ? `<div class="book-progress-mini"><div class="book-progress-fill" style="width:${b.progress}%"></div></div>` : ''}
+        </div>
+      </div>`;
+    },
+
+    buildGenrePills(rowId, gridId) {
+      const c = el(rowId);
+      if (!c) return;
+      c.innerHTML = GENRES.map((g, i) => `<button class="genre-pill${i===0?' active':''}" onclick="APP.ui.filterGenre('${g}','${rowId}','${gridId}',this)">${g}</button>`).join('');
+    },
+
+    filterGenre(genre, rowId, gridId, btn) {
+      document.querySelectorAll(`#${rowId} .genre-pill`).forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const c = el(gridId);
+      if (!c) return;
+      const all = [...SAMPLE_BOOKS, ...state.userBooks];
+      const books = genre === 'All' ? all : all.filter(b => b.genre === genre);
+      c.innerHTML = books.length ? books.map(ui.bookCardHTML).join('') :
+        '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">&#128218;</div><div class="empty-state-text">No books in this genre</div></div>';
+    },
+
+    buildHighlights() {
+      const c = el('highlightsList');
+      if (!c) return;
+      if (!state.highlights.length) {
+        c.innerHTML = '<div class="empty-state"><div class="empty-state-icon">&#10024;</div><div class="empty-state-text">No highlights yet. Select text in the Reader and click Highlight.</div></div>';
+        return;
+      }
+      c.innerHTML = state.highlights.map((h, i) => `
+        <div class="highlight-card">
+          <div class="highlight-text">"${h.text}"</div>
+          <div class="highlight-meta">
+            <span>&#128218; ${h.book}</span>
+            <span>${h.date} <button onclick="deleteHighlight(${i})" style="background:none;border:none;color:var(--text-muted);cursor:pointer;margin-left:6px;font-size:12px;">&#128465;</button></span>
+          </div>
+        </div>`).join('');
+      setText('hlCount', state.highlights.length);
+    },
+
+    buildActivityChart() {
+      const c = el('activityChart');
+      if (!c) return;
+      const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+      const data = days.map(() => Math.floor(20 + Math.random() * 80));
+      const maxVal = Math.max(...data);
+      c.innerHTML = data.map((v, i) => `
+        <div class="chart-bar-wrap">
+          <div class="chart-bar" style="height:${Math.round((v/maxVal)*90)}px;opacity:${0.5+v/200}" title="${v} min"></div>
+          <div class="chart-label">${days[i]}</div>
+        </div>`).join('');
+    },
+
+    // ---- CHAPTER LIST — new feature ----
+    buildChapterList(book) {
+      const container = el('chapterListContainer');
+      if (!container) return;
+      if (!book || !book.chapters || !book.chapters.length) {
+        container.style.display = 'none';
+        return;
+      }
+      container.style.display = 'block';
+      const titleEl = el('chapterListTitle');
+      if (titleEl) titleEl.textContent = book.title + ' — Chapters';
+      const listEl = el('chapterList');
+      if (!listEl) return;
+      listEl.innerHTML = book.chapters.map((ch, i) => `
+        <div class="chapter-card" onclick="APP.reader.jumpToChapter(${i}, ${book.id})" title="Jump to ${ch.title}">
+          <div class="chapter-num">Ch ${i + 1}</div>
+          <div class="chapter-info">
+            <div class="chapter-title">${ch.title}</div>
+            <div class="chapter-preview">${ch.text.substring(0, 80)}…</div>
+          </div>
+          <div class="chapter-play-icon">&#9654;</div>
+        </div>`).join('');
+    },
+
+    updateStats() {
+      const totalBooks = SAMPLE_BOOKS.length + state.userBooks.length;
+      const hrs = Math.floor(state._listenSeconds / 3600);
+      const mins = Math.floor((state._listenSeconds % 3600) / 60);
+      const hrsDisplay = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+      // Recompute streak from actual read days
+      const readDays = _persist.get('readDays', []);
+      state._streak = _computeStreak(readDays);
+      setText('statBooks', totalBooks);
+      setText('statHours', hrs > 0 ? hrs + 'h' : mins + 'm');
+      setText('statStreak', state._streak);
+      setText('statHighlights', state.highlights.length);
+      setText('hlCount', state.highlights.length);
+      setText('libCount', totalBooks);
+      setText('statBooks2', totalBooks);
+      setText('statHours2', hrs + 'h');
+      setText('statStreak2', state._streak);
+      setText('statPages', state._pagesRead);
+      setText('heroStatHours', hrsDisplay);
+      setText('heroStatBooks', totalBooks);
+      setText('heroStatStreak', state._streak);
+    },
+
+    updateHero() {
+      const b = state.currentBook;
+      if (!b) return;
+      setText('heroTitle', b.title);
+      setText('heroAuthor', b.author + ' \u2022 ' + (b.genre || 'Unknown'));
+      // Compute real progress from currentTime/duration
+      const realPct = state.duration > 0 ? Math.min(100, Math.round((state.currentTime / state.duration) * 100)) : (b.progress || 0);
+      const hf = el('heroFill'); if (hf) hf.style.width = realPct + '%';
+      setText('heroPercent', realPct + '%');
+      const hc = el('heroCover');
+      if (hc) { hc.className = 'hero-book-cover ' + (b.gc || 'gc-1'); hc.innerHTML = b.emoji || '&#128218;'; }
+      // Real chapter based on progress
+      if (b.chapters && b.chapters.length > 0) {
+        const totalChapters = b.chapters.length;
+        const currentChapter = Math.max(1, Math.min(totalChapters, Math.ceil((realPct / 100) * totalChapters)));
+        setText('heroChapter', 'Chapter ' + currentChapter + ' of ' + totalChapters);
+      } else {
+        setText('heroChapter', realPct > 0 ? realPct + '% complete' : 'Not started');
+      }
+    },
+
+    hideSearchDrop() { hideSearchDrop(); },
+  };
+
+  // ---- jumpToChapter on reader ----
+  reader.jumpToChapter = function(chapterIdx, bookId) {
+    const book = [...SAMPLE_BOOKS, ...state.userBooks].find(b => b.id === bookId);
+    if (!book || !book.chapters) return;
+    const ch = book.chapters[chapterIdx];
+    if (!ch) return;
+    // Build full book text and jump to chapter portion
+    const fullText = book.chapters.map(c => c.title + '\n\n' + c.text).join('\n\n');
+    reader.loadText(fullText, book.title);
+    // Find page that contains chapter
+    const chapterStart = book.chapters.slice(0, chapterIdx).map(c => c.title + '\n\n' + c.text).join('\n\n').length;
+    const charsPerPage = reader._avgCharsPerPage || 1000;
+    const targetPage = Math.max(0, Math.floor(chapterStart / charsPerPage));
+    reader._currentPage = Math.min(targetPage, reader._pages.length - 1);
+    reader._render();
+
+    // Update speech to chapter
+    if (state.isPlaying) {
+      state._chunks = player._buildChunks(fullText);
+      const pct = charsPerPage > 0 ? chapterStart / fullText.length : 0;
+      state._chunkIdx = Math.floor(pct * state._chunks.length);
+      player._stopSpeech();
+      state._session++;
+      const session = state._session;
+      player._startSpeechFromChunk(session);
+    } else {
+      // Rebuild chunks for when user presses play
+      state._chunks = player._buildChunks(fullText);
+      const pct = fullText.length > 0 ? chapterStart / fullText.length : 0;
+      state._chunkIdx = Math.floor(pct * state._chunks.length);
+    }
+    showToast('Chapter: ' + ch.title.substring(0, 40), '&#128214;');
+    showSection('reader');
+  };
+
+  // ============================================================
+  //  SETTINGS MODULE
+  // ============================================================
+  const settings = {
+    init() {
+      const fr = el('fontSizeRange'); if (fr) fr.value = state.readerFontSize;
+      setText('fontSizeLabel', state.readerFontSize);
+      document.documentElement.style.setProperty('--reader-font', state.readerFontSize + 'px');
+      const sr = el('speedRange'); if (sr) sr.value = state.playbackSpeed;
+      setText('speedLabel', state.playbackSpeed);
+      setText('speedBtn', state.playbackSpeed + 'x');
+      const vr = el('volRange'); if (vr) vr.value = state.volume;
+      setText('volLabel', state.volume);
+      const ls = el('langSelect'); if (ls) ls.value = state.language;
+      const at = el('autoplayToggle'); if (at) at.checked = state.autoplay;
+      const pr = el('pitchRange'); if (pr) pr.value = state._pitch;
+      setText('pitchLabel', state._pitch);
+      // Populate voice grid (voices may already be loaded)
+      const voices = speechSynthesis.getVoices();
+      if (voices.length) settings._buildSettingsVoiceGrid(voices);
+    },
+
+    _buildSettingsVoiceGrid(voices, filter) {
+      const grid = el('settingsVoiceGrid');
+      if (!grid) return;
+      if (!voices || !voices.length) {
+        grid.innerHTML = '<div style="color:var(--text-muted);font-size:12px;padding:8px 0">No voices available on this device.</div>';
+        return;
+      }
+      settings._allVoices = voices;
+      const query = (filter || '').toLowerCase().trim();
+      const filtered = query
+        ? voices.filter(v => v.name.toLowerCase().includes(query) || (v.lang || '').toLowerCase().includes(query))
+        : voices;
+
+      const countEl = el('voiceCount');
+      if (countEl) countEl.textContent = filtered.length + ' of ' + voices.length + ' voices';
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="color:var(--text-muted);font-size:12px;padding:12px 0;grid-column:1/-1">No voices match "${filter}"</div>`;
+        return;
+      }
+
+      const EMOJIS = ['🎙️','🗣️','🧑','👩','🧒','👨','🎤','🌟','✨','🔊','🎵','🌺','🦋','🌙','⚡','🎶','🧬','🌊','🏔️','🎭'];
+      grid.innerHTML = '';
+      filtered.forEach((v) => {
+        const origIdx = voices.indexOf(v);
+        const name = v.name || ('Voice ' + (origIdx + 1));
+        const lang = v.lang || '';
+        const isTamil = lang.includes('ta') || name.toLowerCase().includes('tamil');
+        const isActive = state._speechVoice && state._speechVoice.name === v.name;
+        const emoji = isTamil ? '🇮🇳' : EMOJIS[origIdx % EMOJIS.length];
+        const label = name.split(' ')[0];
+        const card = document.createElement('div');
+        card.className = 'settings-voice-card' + (isActive ? ' active' : '');
+        card.innerHTML = `
+          <div class="svc-check">✓</div>
+          <span class="svc-emoji">${emoji}</span>
+          <div class="svc-name" title="${name}">${label}</div>
+          <div class="svc-lang" title="${lang}">${lang || 'en'}</div>`;
+        card.onclick = () => {
+          state._speechVoice = v;
+          state._voiceName = v.name;
+          _persist.set('voiceName', v.name);
+          document.querySelectorAll('.settings-voice-card').forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          showToast('Voice set: ' + label, emoji);
+          document.querySelectorAll('.voice-card').forEach((vc, idx) => {
+            vc.classList.toggle('active', idx === origIdx);
+          });
+          if (state.isPlaying) { player._stopSpeech(); state._session++; player._startSpeechFromChunk(state._session); }
+        };
+        grid.appendChild(card);
+      });
+    },
+
+    filterVoices(query) {
+      if (settings._allVoices) settings._buildSettingsVoiceGrid(settings._allVoices, query);
+    },
+
+    setPitch(v) {
+      state._pitch = parseFloat(v);
+      _persist.set('pitch', state._pitch);
+      setText('pitchLabel', parseFloat(v).toFixed(1));
+    },
+
+    testVoice() {
+      if (!window.speechSynthesis) { showToast('Speech not supported', '⚠️'); return; }
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance('Hello! This is your selected reading voice. Enjoy your books with ReadWise AI.');
+      u.voice = state._speechVoice || null;
+      u.rate = state.playbackSpeed;
+      u.pitch = state._pitch || 1;
+      u.volume = state.muted ? 0 : state.volume / 100;
+      speechSynthesis.speak(u);
+      showToast('Playing voice preview…', '🎙️');
+    },
+    setFontSize(v) {
+      state.readerFontSize = parseInt(v);
+      document.documentElement.style.setProperty('--reader-font', v + 'px');
+      _persist.set('fontSize', state.readerFontSize);
+      setText('fontSizeLabel', v);
+      reader._paginate(); reader._render();
+    },
+    setTheme(v) { showToast('Theme: ' + v, '&#127773;'); _persist.set('theme', v); },
+    setLanguage(v) { state.language = v; _persist.set('lang', v); showToast(v === 'ta' ? 'மொழி மாற்றப்பட்டது! &#127470;&#127475;' : 'Language: English', '&#127760;'); },
+    setSpeed(v) {
+      state.playbackSpeed = parseFloat(v);
+      _persist.set('speed', state.playbackSpeed);
+      setText('speedBtn', state.playbackSpeed + 'x');
+      setText('speedLabel', state.playbackSpeed);
+    },
+    setAutoplay(v) { state.autoplay = v; _persist.set('autoplay', v); },
+    setVolume(v) { player.setVolume(v); },
+    setApiKey(v) { state._apiKey = v; },
+    saveApiKey() { _persist.set('apiKey', state._apiKey); showToast('API key saved!', '&#9989;'); },
+    setModel(v) { ai.setModel(v); },
+    clearStorage() {
+      if (confirm('Clear all local data? This cannot be undone.')) {
+        ['highlights','books','chatHistory','listenSeconds','pagesRead','speed','volume','lang','fontSize','autoplay','apiKey','model','streak'].forEach(k => localStorage.removeItem('rw_' + k));
+        state.highlights = [];
+        state.userBooks = [];
+        state._chatHistory = [];
+        state._listenSeconds = 0;
+        ui.buildAll();
+        showToast('Local data cleared', '&#9989;');
+      }
+    },
+    exportData() {
+      const data = { highlights: state.highlights, books: state.userBooks, exportDate: new Date().toISOString(), listenSeconds: state._listenSeconds };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'readwise-data.json'; a.click();
+      showToast('Data exported!', '&#128196;');
+    },
+  };
+
+  // ============================================================
+  //  SECTION NAVIGATION
+  // ============================================================
+  function showSection(name) {
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active-section'));
+    const sec = el('section-' + name);
+    if (sec) sec.classList.add('active-section');
+    state.activeSection = name;
+    document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
+    const navEl = el('nav-' + name);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (name === 'reader') { setTimeout(() => { reader._paginate(); reader._render(); }, 50); }
+    if (name === 'settings') {
+      const voices = speechSynthesis.getVoices();
+      if (voices.length) settings._buildSettingsVoiceGrid(voices);
+      else speechSynthesis.onvoiceschanged = () => settings._buildSettingsVoiceGrid(speechSynthesis.getVoices());
+    }
+  }
+
+  function toggleAI() {
+    state.aiOpen = !state.aiOpen;
+    el('aiPanel').classList.toggle('open', state.aiOpen);
+    if (state.aiOpen) setTimeout(() => el('aiInput')?.focus(), 100);
+  }
+
+  function toggleSidebar() {
+    el('sidebar').classList.toggle('mob-open');
+  }
+
+  // ============================================================
+  //  SEARCH
+  // ============================================================
+  function handleSearch(val) {
+    const drop = el('searchDrop');
+    if (!val.trim()) { drop.classList.remove('show'); drop.innerHTML = ''; return; }
+    const results = [...SAMPLE_BOOKS, ...state.userBooks].filter(b =>
+      b.title.toLowerCase().includes(val.toLowerCase()) ||
+      b.author.toLowerCase().includes(val.toLowerCase()) ||
+      (b.genre || '').toLowerCase().includes(val.toLowerCase())
+    );
+    if (!results.length) { drop.innerHTML = '<div style="padding:16px;text-align:center;color:var(--text-muted);font-size:13px">No results found</div>'; drop.classList.add('show'); return; }
+    drop.innerHTML = results.slice(0,6).map(b => `
+      <div class="search-result-item" onclick="APP.player.selectBook(${b.id});APP.ui.hideSearchDrop()">
+        <div class="search-result-cover ${b.gc}">${b.emoji}</div>
+        <div class="search-result-info"><div class="search-result-title">${b.title}</div><div class="search-result-author">${b.author} &bull; ${b.genre}</div></div>
+      </div>`).join('');
+    drop.classList.add('show');
+  }
+
+  function hideSearchDrop() {
+    const d = el('searchDrop'); if (d) d.classList.remove('show');
+  }
+
+  // ============================================================
+  //  UPLOAD
+  // ============================================================
+  function handleDragOver(e) { e.preventDefault(); el('uploadZone').classList.add('drag-over'); }
+  function handleDragLeave() { el('uploadZone').classList.remove('drag-over'); }
+  function handleDrop(e) { e.preventDefault(); el('uploadZone').classList.remove('drag-over'); processFiles(Array.from(e.dataTransfer.files)); }
+  function handleFileInput(e) { processFiles(Array.from(e.target.files)); }
+
+  async function processFiles(files) {
+    for (const file of files) {
+      simulateUpload(file);
+      await extractText(file);
+    }
+  }
+
+  function simulateUpload(file) {
+    const prog = el('uploadProgress'), fill = el('uploadFill'), status = el('uploadStatus');
+    prog.classList.add('show');
+    let pct = 0;
+    const stages = ['Reading file...', 'Parsing content...', 'AI indexing...', 'Adding to library...', 'Done! &#127881;'];
+    let si = 0; status.innerHTML = stages[0];
+    const iv = setInterval(() => {
+      pct += Math.random() * 10 + 3;
+      if (pct >= 100) { pct = 100; clearInterval(iv); }
+      fill.style.width = pct + '%';
+      const expectedStage = Math.min(4, Math.floor(pct / 22));
+      if (expectedStage > si) { si = expectedStage; status.innerHTML = stages[si]; }
+      if (pct >= 100) setTimeout(() => { prog.classList.remove('show'); fill.style.width = '0'; }, 1800);
+    }, 80);
+  }
+
+  async function extractText(file) {
+    const ext = file.name.split('.').pop().toLowerCase();
+    const gc = ['gc-1','gc-2','gc-3','gc-4','gc-5','gc-6','gc-7','gc-8'][Math.floor(Math.random()*8)];
+    let fullText = '';
+
+    try {
+      if (ext === 'txt') {
+        fullText = await file.text();
+      } else if (ext === 'pdf') {
+        if (typeof pdfjsLib === 'undefined') { showToast('PDF.js still loading, try again', '&#9203;'); return; }
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const buf = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        const pages = [];
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const content = await page.getTextContent();
+          pages.push(content.items.map(it => it.str).join(' '));
+        }
+        fullText = pages.join('\n\n');
+      } else if (ext === 'epub') {
+        const buf = await file.arrayBuffer();
+        const dec = new TextDecoder('utf-8', { fatal: false });
+        fullText = dec.decode(new Uint8Array(buf)).replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/\s+/g,' ').trim();
+      } else if (['mp3','m4a','wav'].includes(ext)) {
+        const url = URL.createObjectURL(file);
+        const audioEl = el('audioEl');
+        if (audioEl) { audioEl.src = url; audioEl.load(); }
+        const id = Date.now();
+        const book = { id, title: file.name.replace(/\.[^.]+$/, ''), author: 'Uploaded', emoji: '&#127911;', genre: 'Audio', rating: 0, progress: 0, gc, tag: 'new', _isAudio: true, _audioUrl: url };
+        state.userBooks.push(book);
+        _persist.set('books', state.userBooks.map(b => ({ ...b, fullText: undefined, _audioUrl: undefined })));
+        ui.buildLibraryGrid(); ui.buildUploadedGrid(); ui.buildAudiobookGrid(); ui.updateStats();
+        showToast('Audio file loaded!', '&#127911;');
+        return;
+      } else {
+        showToast('Unsupported format: ' + ext, '&#9888;&#65039;'); return;
+      }
+    } catch(err) {
+      showToast('Parse error: ' + err.message, '&#9888;&#65039;'); return;
+    }
+
+    if (!fullText.trim()) { showToast('Could not extract text from file', '&#9888;&#65039;'); return; }
+
+    const id = Date.now();
+    const title = file.name.replace(/\.[^.]+$/, '');
+    const wordCount = fullText.split(/\s+/).length;
+    const durationSecs = Math.round((wordCount / 140) * 60);
+    const book = { id, title, author: 'Uploaded', emoji: ext === 'pdf' ? '&#128196;' : ext === 'epub' ? '&#128218;' : '&#128195;', genre: 'Custom', rating: 0, progress: 0, gc, tag: 'new', _duration: durationSecs };
+    state._bookTexts[id] = fullText;
+    state.userBooks.push(book);
+    _persist.set('books', state.userBooks.map(b => ({ ...b })));
+
+    state.currentBook = book;
+    state.duration = durationSecs;
+    state.currentTime = 0;
+    // Clear chunks so they get rebuilt on play
+    state._chunks = [];
+    state._chunkIdx = 0;
+    player._updateUI();
+    player._syncProgress();
+    reader.loadText(fullText, title);
+    ui.buildChapterList(null); // uploaded books have no chapters initially
+    ui.buildLibraryGrid(); ui.buildUploadedGrid(); ui.buildAudiobookGrid(); ui.updateStats(); ui.updateHero();
+    showToast(`"${title}" added! ${Math.ceil(durationSecs/60)} min read`, book.emoji);
+  }
+
+  // ============================================================
+  //  MISC GLOBAL FUNCTIONS
+  // ============================================================
+  function quickAI(msg) { if (!state.aiOpen) toggleAI(); setTimeout(() => ai.sendMessage(msg), 100); }
+  function playCurrentBook() { if (!state.isPlaying) player.togglePlay(); }
+  function regenerateAIPicks() { ui.buildAIPicksGrid(); showToast('AI picks refreshed!', '&#10024;'); }
+  function deleteHighlight(i) { state.highlights.splice(i,1); _persist.set('highlights',state.highlights); ui.buildHighlights(); ui.updateStats(); }
+  function exportHighlights() {
+    const data = state.highlights.map(h => `"${h.text}"\n— ${h.book}, ${h.date}`).join('\n\n---\n\n');
+    const blob = new Blob([data || 'No highlights.'], { type: 'text/plain' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'readwise-highlights.txt'; a.click();
+    showToast('Highlights exported!', '&#128196;');
+  }
+
+  // ============================================================
+  //  INIT
+  // ============================================================
+  function init() {
+    // Compute real streak from stored read days
+    state._streak = _computeStreak(_persist.get('readDays', []));
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+    player.init();
+    reader.init();
+    settings.init();
+    ui.buildAll();
+
+    const aiInp = el('aiInput');
+    if (aiInp) aiInp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ai.sendMessage(); } });
+
+    const track = el('seekTrack');
+    if (track) {
+      track.addEventListener('click', e => {
+        const rect = track.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        player.seekTo(ratio);
+      });
+    }
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (state.activeSection === 'reader') { reader._paginate(); reader._render(); }
+      }, 300);
+    });
+
+    // Preload voices on user gesture to satisfy iOS/Android
+    document.addEventListener('click', () => {
+      if (!state._speechVoice) player._loadVoices();
+    }, { once: true });
+
+    showSection('home');
+    console.log('✅ ReadWise AI v2.1 — Robust Speech Engine initialized');
+  }
+
+  // Public API
+  return { state, player, reader, ai, ui, settings, showSection, toggleAI, toggleSidebar, handleSearch, hideSearchDrop, handleDragOver, handleDragLeave, handleDrop, handleFileInput, quickAI, playCurrentBook, regenerateAIPicks, deleteHighlight, exportHighlights, init };
+})();
+
+// ---- EXPOSE GLOBALS FOR INLINE HTML HANDLERS ----
+function showSection(n) { APP.showSection(n); }
+function toggleAI() { APP.toggleAI(); }
+function toggleSidebar() { APP.toggleSidebar(); }
+function handleSearch(v) { APP.handleSearch(v); }
+function hideSearchDrop() { APP.hideSearchDrop(); }
+function handleDragOver(e) { APP.handleDragOver(e); }
+function handleDragLeave(e) { APP.handleDragLeave(e); }
+function handleDrop(e) { APP.handleDrop(e); }
+function handleFileInput(e) { APP.handleFileInput(e); }
+function quickAI(msg) { APP.quickAI(msg); }
+function playCurrentBook() { APP.playCurrentBook(); }
+function regenerateAIPicks() { APP.regenerateAIPicks(); }
+function deleteHighlight(i) { APP.deleteHighlight(i); }
+function exportHighlights() { APP.exportHighlights(); }
+
+// ---- BOOT ----
+document.addEventListener('DOMContentLoaded', () => APP.init());
+</script>
+</body>
+</html>
